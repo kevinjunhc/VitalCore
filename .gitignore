@@ -6,7 +6,8 @@
 /entregables/2do_entregable/*.*
 /entregables/2do_entregable/version_anterior/
 /entregables/VitalCore_Descripcion_Proyecto.md
-/entregables/exposicion/privado/
+/entregables/exposicion/equipo.json
+/entregables/exposicion/VitalCore_CFP2026-2.*
 
 # Dependencias y compilación
 node_modules/

@@ -29,7 +29,7 @@ el resultado simulado no se traslada a pacientes reales. Detalle en `docs/result
 | `docs/` | `conformidad.md` (artículo frente a código) y la plantilla de revisión manual OE4 |
 | `entregables/2do_entregable/` | Tablas del artículo entregado, que describe la v1 |
 | `entregables/version_corregida/` | Informe corregido con la v2 (`generar.py` crea tablas, figuras y `.tex`) |
-| `entregables/exposicion/` | Diapositivas de la exposición |
+| `entregables/exposicion/` | Diapositivas sobre la plantilla de la FIEE (`generar_diapositivas.py`, requiere `python-pptx`) y guion |
 
 ## Datos
 El repositorio no incluye los datos de terceros. Las pruebas y la evaluación simulada no los necesitan.
