@@ -8,8 +8,10 @@ Las cifras salen de results/v2/.
 import copy
 import json
 import sys
+from io import BytesIO
 from pathlib import Path
 
+from PIL import Image, ImageOps
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -194,6 +196,29 @@ for i, f in enumerate(EQ["equipo"], 1):
         llenar(tb.cell(i, j).text_frame, v, 18, anchor=MSO_ANCHOR.MIDDLE, sep=0)
         tb.cell(i, j).vertical_anchor = MSO_ANCHOR.MIDDLE
 g.top = I(1.95)
+# La foto se toma de fotos/<primer nombre>.jpg|png. Una columna sin ningún dato no se muestra.
+FOTOS = [next((q for q in sorted((AQUI / "fotos").glob(f[0].split()[0] + ".*"))), None) if priv else None for f in EQ["equipo"]]
+quedan = [j for j in range(5) if (any(FOTOS) if j == 4 else j < 2 or any(len(f) > j and f[j] for f in EQ["equipo"]))]
+for j in reversed([j for j in range(5) if j not in quedan]):
+    tb._tbl.tblGrid.remove(tb._tbl.tblGrid.gridCol_lst[j])
+    for tr in tb._tbl.tr_lst:
+        tr.remove(tr.tc_lst[j])
+ancho = 11.86 / len(quedan)
+for c in tb.rows[0].cells:
+    t_ = c.text_frame.text
+    c.text_frame.clear()
+    llenar(c.text_frame, f"**{t_}**", 18, align=PP_ALIGN.CENTER, sep=0)
+for c in tb.columns:
+    c.width = I(ancho)
+g.width = I(11.86)
+for i, q in enumerate(FOTOS):
+    if q:
+        foto = ImageOps.fit(ImageOps.exif_transpose(Image.open(q)).convert("RGB"), (500, 500), centering=(0.5, 0.3))
+        mem = BytesIO()
+        foto.save(mem, "JPEG", quality=90)
+        im = s.shapes.add_picture(mem, 0, 0, I(1.13), I(1.13))
+        im.left, im.top = I(1.12 + ancho * (len(quedan) - 0.5) - 0.565), I(1.95) + tb.rows[0].height + I(1.25 * i + 0.06)
+        im._element.nvPicPr.cNvPr.set("descr", "Foto de " + EQ["equipo"][i][0])
 texto(s, 1.12, 6.45, 11.8, 0.4, "Exponen: **Kevin Huaripata** y **Piero Nuñez**", 18)
 
 # 3. Introducción
