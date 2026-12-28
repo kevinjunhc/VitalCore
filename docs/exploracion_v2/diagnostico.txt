@@ -1,0 +1,16 @@
+cpu 12
+r1 total 0.9666666666666667 evid 1.0 sutil 0.9166666666666666
+r1gen total 0.7666666666666667 evid 1.0 sutil 0.4166666666666667
+vc total 0.8866666666666667 evid 1.0 sutil 0.7166666666666667
+azar R1 en pacientes SIN evento, misma ventana 0.7835555555555554
+minutos evidentes s=3 persistente silenciados [5590  443] 0.07924865831842576
+min 0 frac con desviacion candidata 0.53
+min 10 frac con desviacion candidata 0.54
+min 20 frac con desviacion candidata 0.03
+min 30 frac con desviacion candidata 0.05
+min 40 frac con desviacion candidata 0.06
+min 50 frac con desviacion candidata 0.08
+min 60 frac con desviacion candidata 0.06
+min 70 frac con desviacion candidata 0.02
+min 80 frac con desviacion candidata 0.05
+min 90 frac con desviacion candidata 0.07

@@ -1,0 +1,60 @@
+## rampa lenta 60 (ev 180-240) 15
+  R1                Sev 1.000 evid 1.000 sutil 1.000 FA 0.7992 R 34 (14-49) Inv 0.19
+  R1+cal            Sev 0.800 evid 1.000 sutil 0.500 FA 0.0317 R 44 (36-54) Inv 0.01
+  VC                Sev 0.813 evid 1.000 sutil 0.533 FA 0.0178 R 45 (36-54) Inv 0.05
+  v2                Sev 1.000 evid 1.000 sutil 1.000 FA 0.0256 R 44 (35-50) Inv 0.08
+  R1 solo genuinas  Sev 0.800 evid 1.000 sutil 0.500 FA 0.0253 R 44 (36-54) Inv 0.00
+## rampa lenta 120 (ev 300-360) 15
+  R1                Sev 1.000 evid 1.000 sutil 1.000 FA 0.7614 R 36 (16-68) Inv 0.22
+  R1+cal            Sev 0.787 evid 1.000 sutil 0.467 FA 0.0308 R 83 (69-104) Inv 0.01
+  VC                Sev 0.813 evid 1.000 sutil 0.533 FA 0.0167 R 80 (71-104) Inv 0.04
+  v2                Sev 0.880 evid 1.000 sutil 0.700 FA 0.0186 R 76 (67-98) Inv 0.06
+  R1 solo genuinas  Sev 0.800 evid 1.000 sutil 0.500 FA 0.0244 R 83 (70-106) Inv 0.00
+## inicio brusco 1 min 15
+  R1                Sev 0.987 evid 1.000 sutil 0.967 FA 0.8328 R 0 (0-3) Inv 0.18
+  R1+cal            Sev 0.773 evid 1.000 sutil 0.433 FA 0.0325 R 3 (3-3) Inv 0.04
+  VC                Sev 0.907 evid 1.000 sutil 0.767 FA 0.0192 R 7 (7-7) Inv 0.06
+  v2                Sev 0.987 evid 1.000 sutil 0.967 FA 0.0239 R 6 (4-6) Inv 0.07
+  R1 solo genuinas  Sev 0.787 evid 1.000 sutil 0.467 FA 0.0261 R 0 (0-0) Inv 0.00
+## EPOC SpO2 basal 88-92 15
+  R1                Sev 1.000 evid 1.000 sutil 1.000 FA 0.4178 R 0 (0-0) Inv 0.95
+  R1+cal            Sev 1.000 evid 1.000 sutil 1.000 FA 0.4106 R 0 (0-0) Inv 0.96
+  VC                Sev 1.000 evid 1.000 sutil 1.000 FA 0.4289 R 0 (0-0) Inv 0.76
+  v2                Sev 1.000 evid 1.000 sutil 1.000 FA 0.4003 R 0 (0-0) Inv 0.72
+  v2+escala2        Sev 0.920 evid 1.000 sutil 0.800 FA 0.0211 R 8 (7-10) Inv 0.08
+  R1 solo genuinas  Sev 1.000 evid 1.000 sutil 1.000 FA 0.4183 R 0 (0-0) Inv 0.00
+## FC basal 90-110 15
+  R1                Sev 1.000 evid 1.000 sutil 1.000 FA 0.9003 R 7 (6-11) Inv 0.25
+  R1+cal            Sev 0.880 evid 1.000 sutil 0.700 FA 0.0869 R 7 (6-9) Inv 0.10
+  VC                Sev 0.960 evid 1.000 sutil 0.900 FA 0.0286 R 8 (6-9) Inv 0.11
+  v2                Sev 0.987 evid 1.000 sutil 0.967 FA 0.0314 R 8 (6-9) Inv 0.10
+  R1 solo genuinas  Sev 0.880 evid 1.000 sutil 0.700 FA 0.0825 R 7 (6-9) Inv 0.00
+## mala calidad x5 15
+  R1                Sev 1.000 evid 1.000 sutil 1.000 FA 1.9703 R 6 (3-8) Inv 0.43
+  R1+cal            Sev 0.787 evid 1.000 sutil 0.467 FA 0.0806 R 7 (6-9) Inv 0.07
+  VC                Sev 0.880 evid 1.000 sutil 0.700 FA 0.0178 R 9 (7-12) Inv 0.05
+  v2                Sev 0.987 evid 1.000 sutil 0.967 FA 0.0239 R 8 (7-10) Inv 0.07
+  R1 solo genuinas  Sev 0.760 evid 1.000 sutil 0.400 FA 0.0278 R 7 (6-9) Inv 0.00
+## artefactos largos 5-12 15
+  R1                Sev 0.987 evid 1.000 sutil 0.967 FA 0.8244 R 7 (6-12) Inv 0.25
+  R1+cal            Sev 0.813 evid 1.000 sutil 0.533 FA 0.2056 R 7 (6-9) Inv 0.15
+  VC                Sev 0.893 evid 1.000 sutil 0.733 FA 0.1328 R 7 (6-10) Inv 0.11
+  v2                Sev 1.000 evid 1.000 sutil 1.000 FA 0.1606 R 8 (6-10) Inv 0.17
+  R1 solo genuinas  Sev 0.760 evid 1.000 sutil 0.400 FA 0.0264 R 7 (6-9) Inv 0.00
+## actividad x3 15
+  R1                Sev 0.960 evid 1.000 sutil 0.900 FA 0.8858 R 7 (5-13) Inv 0.23
+  R1+cal            Sev 0.827 evid 1.000 sutil 0.567 FA 0.1092 R 7 (6-9) Inv 0.08
+  VC                Sev 0.920 evid 1.000 sutil 0.800 FA 0.0622 R 8 (6-10) Inv 0.21
+  v2                Sev 0.987 evid 1.000 sutil 0.967 FA 0.0850 R 8 (6-10) Inv 0.24
+  R1 solo genuinas  Sev 0.827 evid 1.000 sutil 0.567 FA 0.1036 R 7 (6-9) Inv 0.00
+## 5 eventos simultaneos 15
+  R1                Sev 0.987 evid 1.000 sutil 0.967 FA 0.8281 R 8 (5-16) Inv 0.20
+  R1+cal            Sev 0.773 evid 1.000 sutil 0.433 FA 0.0339 R 7 (6-9) Inv 0.03
+  VC                Sev 0.920 evid 1.000 sutil 0.800 FA 0.0178 R 8 (7-9) Inv 0.08
+  v2                Sev 0.987 evid 1.000 sutil 0.967 FA 0.0211 R 8 (7-11) Inv 0.07
+  R1 solo genuinas  Sev 0.773 evid 1.000 sutil 0.433 FA 0.0275 R 7 (6-9) Inv 0.00
+## oficial 30
+  R1                Sev 0.967 evid 1.000 sutil 0.917 FA 0.8218 R 7 (6-17) Inv 0.22
+  R1+cal            Sev 0.760 evid 1.000 sutil 0.400 FA 0.0314 R 7 (6-9) Inv 0.04
+  VC                Sev 0.860 evid 1.000 sutil 0.650 FA 0.0160 R 7 (7-9) Inv 0.07
+  R1 solo genuinas  Sev 0.760 evid 1.000 sutil 0.400 FA 0.0260 R 7 (6-9) Inv 0.00

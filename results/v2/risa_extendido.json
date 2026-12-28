@@ -1,0 +1,16 @@
+{
+ "atenciones": 255,
+ "momentos": 19430,
+ "criterio": "total >= 5 o alguna variable con 3 puntos",
+ "con_3_variables": 16,
+ "con_5_variables": 262,
+ "solo_con_5": 246,
+ "atenciones_con_3": 12,
+ "atenciones_con_5": 36,
+ "puntos": {
+  "temp3": 0,
+  "temp_pos": 187,
+  "sbp3": 242,
+  "sbp_pos": 4738
+ }
+}

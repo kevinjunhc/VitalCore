@@ -1,0 +1,110 @@
+{
+ "det_config": {
+  "valid_range": [
+   [
+    20.0,
+    250.0
+   ],
+   [
+    50.0,
+    100.0
+   ],
+   [
+    2.0,
+    60.0
+   ]
+  ],
+  "tau_ret": 5,
+  "jump_L": [
+   20.0,
+   5.0,
+   6.0
+  ],
+  "jump_lookback": 3,
+  "expected_interval": 1,
+  "absent_factor": 3,
+  "W": 30,
+  "W_min": 10,
+  "z_c": 3.5,
+  "delta": [
+   12.0,
+   2.5,
+   4.0
+  ],
+  "k": 4,
+  "w": 5,
+  "s_c": 2,
+  "M": [
+   40.0,
+   null,
+   8.0
+  ],
+  "weights": [
+   10.0,
+   20.0,
+   15.0,
+   25.0,
+   15.0
+  ],
+  "S_min": 50.0,
+  "active_window": 10
+ },
+ "calibration_choice": {
+  "k": 4,
+  "w": 5,
+  "S_min": 50.0,
+  "Sev": 0.9,
+  "detected": 45,
+  "n_events": 50,
+  "FA": 0.015833333333333335,
+  "delay_median": 8.0
+ },
+ "rule": "menor FA entre combinaciones con Sev >= 0,9; desempate por menor retraso mediano",
+ "grid": {
+  "kw": [
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "S_min": [
+   40.0,
+   50.0,
+   60.0,
+   70.0
+  ]
+ },
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "code_hash": "e7eb4b94ace53cca"
+}

@@ -1,0 +1,79 @@
+{
+ "source": "RISA Data V1.0 (sintético, HealthSignal LATAM)",
+ "care_setting": "HOSPITAL_OBSERVATION",
+ "patients": 255,
+ "patient_hours": 39010.50000000012,
+ "readings": 347835,
+ "nominal_interval_min": 20,
+ "activity_hours": 240.5,
+ "det_adaptation": {
+  "expected_interval": 20,
+  "jump_lookback": 60,
+  "episode_gap": 60,
+  "W": 30,
+  "k": 4,
+  "w": 5,
+  "S_min": 50.0
+ },
+ "quality_states": {
+  "valida": 346756,
+  "dudosa": 802,
+  "invalida": 277
+ },
+ "risa_flag_vs_vitalcore": {
+  "CHECK": {
+   "n": 908,
+   "no_valida": 147
+  },
+  "OK": {
+   "n": 346713,
+   "no_valida": 718
+  },
+  "RETRANSMITTED": {
+   "n": 192,
+   "no_valida": 192
+  },
+  "LOW_SIGNAL": {
+   "n": 22,
+   "no_valida": 22
+  }
+ },
+ "technical_declarations": {
+  "n": 147,
+  "hours": 47.55
+ },
+ "schemes": {
+  "R1": {
+   "episodes": 101,
+   "episodes_per_patient_hour": 0.0025890465387523793,
+   "episodes_per_patient_day": 0.06213711693005711,
+   "patients_with_alert": 79,
+   "median_per_patient_hour": 0.0
+  },
+  "R2": {
+   "episodes": 28,
+   "episodes_per_patient_hour": 0.0007177554760897686,
+   "episodes_per_patient_day": 0.017226131426154444,
+   "patients_with_alert": 24,
+   "median_per_patient_hour": 0.0
+  },
+  "+Calidad": {
+   "episodes": 17,
+   "episodes_per_patient_hour": 0.0004357801104830738,
+   "episodes_per_patient_day": 0.01045872265159377,
+   "patients_with_alert": 14,
+   "median_per_patient_hour": 0.0
+  },
+  "VC": {
+   "episodes": 17,
+   "episodes_per_patient_hour": 0.0004357801104830738,
+   "episodes_per_patient_day": 0.01045872265159377,
+   "patients_with_alert": 15,
+   "median_per_patient_hour": 0.0
+  }
+ },
+ "vc_episodes_with_r1_alert": {
+  "n": 17,
+  "with_r1": 9
+ }
+}

@@ -1,0 +1,11 @@
+## base 60
+  R1                Sev 0.950 evid 1.000 sutil 0.875 FA 0.8184 R 7 (6-13) Inv 0.20
+  R1+cal            Sev 0.757 evid 1.000 sutil 0.392 FA 0.0314 R 7 (6-9) Inv 0.02
+  VC                Sev 0.893 evid 1.000 sutil 0.733 FA 0.0146 R 8 (6-9) Inv 0.06
+  v2                Sev 0.980 evid 1.000 sutil 0.950 FA 0.0187 R 8 (6-10) Inv 0.06
+  R1 solo genuinas  Sev 0.753 evid 1.000 sutil 0.383 FA 0.0260 R 7 (6-9) Inv 0.00
+dSev v2 - R1 [0.03  0.007 0.053]
+dSev VC - R1 [-0.057 -0.097 -0.02 ]
+dSev v2 - VC [0.087 0.057 0.117]
+dSev v2 - R1+cal [0.223 0.193 0.253]
+dSev VC - R1+cal [0.137 0.103 0.17 ]

@@ -1,0 +1,72 @@
+{
+ "invalida": {
+  "injected": 2558,
+  "detected": 2558,
+  "S_cal": [
+   1.0,
+   0.9985005087619814,
+   0.9999999999999998
+  ]
+ },
+ "duplicada": {
+  "injected": 3697,
+  "detected": 3697,
+  "S_cal": [
+   1.0,
+   0.9989620039487133,
+   1.0
+  ]
+ },
+ "retrasada": {
+  "injected": 12134,
+  "detected": 12134,
+  "S_cal": [
+   1.0,
+   0.9996835138410956,
+   1.0
+  ]
+ },
+ "ruidosa": {
+  "injected": 4983,
+  "detected": 4943,
+  "S_cal": [
+   0.9919727072044953,
+   0.9890882249966566,
+   0.9940992375459121
+  ]
+ },
+ "artefacto": {
+  "injected": 3556,
+  "detected": 3515,
+  "S_cal": [
+   0.9884701912260967,
+   0.9843967674397053,
+   0.9914893893418014
+  ]
+ },
+ "perdida": {
+  "injected": 902,
+  "covered": 902,
+  "declarations": 876,
+  "false_declarations": 7,
+  "minutes_after_grace": 12002,
+  "minutes_covered": 12002,
+  "S_cal": [
+   1.0,
+   0.9957592371343931,
+   1.0
+  ]
+ },
+ "FP_cal": {
+  "flagged": 234,
+  "clean": 1229127,
+  "rate": [
+   0.00019037902511294603,
+   0.00016750082711901193,
+   0.00021638137883123407
+  ]
+ },
+ "readings_total": 1256255,
+ "readings_per_scenario": 41875.166666666664,
+ "clean_fraction": 0.978405658086933
+}

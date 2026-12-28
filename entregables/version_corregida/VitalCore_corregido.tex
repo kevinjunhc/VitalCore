@@ -1,0 +1,879 @@
+% =====================================================================
+%  VitalCore — Informe corregido tras la evaluación del jurado (v2)
+%  Feria y Concurso de Proyectos 2026-2, FIEE-UNI
+%  Compilar con XeLaTeX (dos pasadas):  xelatex VitalCore_corregido.tex
+% =====================================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% ---------- Modo de revisión ----------------------------------------
+% true  -> los textos marcados con \verificar{} salen en azul
+% false -> salen en negro (versión para entregar)
+\newif\ifrevision
+\revisionfalse
+
+% ---------- Tipografía e idioma -------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish}
+\addto\captionsspanish{\renewcommand{\tablename}{TABLA}}
+
+% ---------- Página --------------------------------------------------
+\usepackage[a4paper,top=0.75in,bottom=0.85in,left=0.55in,right=0.55in,
+            columnsep=0.2in,headsep=14pt]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Feria y Concurso de Proyectos 2026-2 – FIEE-UNI}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyhead[L]{\footnotesize Feria y Concurso de Proyectos 2026-2 – FIEE-UNI}%
+  \fancyhead[R]{\footnotesize\thepage}}
+
+% ---------- Paquetes auxiliares --------------------------------------
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{lettrine}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{stfloats}
+\usepackage[round,authoryear]{natbib}
+\graphicspath{{figuras/}}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\ifrevision
+  \newcommand{\verificar}[1]{\textcolor{blue}{#1}}
+\else
+  \newcommand{\verificar}[1]{#1}
+\fi
+
+% ---------- Títulos de sección estilo IEEE --------------------------
+\usepackage{titlesec}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.6em}{}
+\titleformat{name=\section,numberless}{\centering\normalsize\scshape}{}{0em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+% ---------- Leyendas ------------------------------------------------
+\captionsetup[table]{labelsep=newline,justification=centering,
+  font={footnotesize,sc},labelfont={footnotesize,normalfont},
+  textfont={footnotesize,sc},skip=3pt}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[figure]{labelsep=period,font=footnotesize,skip=4pt,
+  justification=centering}
+\addto\captionsspanish{\renewcommand{\figurename}{Fig.}}
+
+% ---------- Utilidades ----------------------------------------------
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\newcommand{\tab}{\footnotesize}
+\newcommand{\Sev}{S_{\mathrm{ev}}}
+\newcommand{\FA}{\mathit{FA}}
+\newcommand{\VC}{\mathrm{VC}}
+\setlist{nosep,leftmargin=*}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\fontsize{21}{25}\selectfont VitalCore: Evaluación por Simulación de un Sistema de
+Priorización de Pacientes y Reducción de Falsas Alertas en Salas de Observación
+del Perú, Frente a Referencias Basadas en NEWS2\par}
+\vspace{8pt}
+{\itshape Kevin J. Huaripata Campos, César A. Caqui Vásquez y Piero A. Nuñez Jara\par}
+\vspace{10pt}
+\end{center}}]
+
+{\renewcommand{\thefootnote}{\arabic{footnote}}
+\footnotetext[1]{Versión corregida tras la evaluación del jurado, Feria y
+Concurso de Proyectos 2026-2, Unidad de Calidad y Acreditación, FIEE-UNI.
+Categoría 1A, Tecnologías de Información y Comunicación. Los autores son
+estudiantes de Ingeniería de Telecomunicaciones. El artículo entregado describe la
+versión~1 (v1) del detector; este describe la versión~2 (v2).}}
+
+\noindent{\small\bfseries\textit{Resumen}\textsuperscript{1}—Las alarmas por
+umbral simple generan muchas alertas no accionables en salas con pocos
+profesionales. VitalCore es un prototipo de software que revisa la calidad de cada
+lectura, exige persistencia, compara al paciente con su propio historial y ordena a
+los pacientes por prioridad, con los motivos de cada alerta. La primera versión
+redujo las falsas alertas, pero perdió más sensibilidad que el margen fijado. La
+segunda, con reglas rediseñadas y semillas nuevas, se evaluó en 60 escenarios
+simulados (300 eventos). Frente a la referencia de umbral individual (R1), emitió
+0,024 falsas alertas por paciente-hora en lugar de 0,831 y detectó el 99,3\,\% de
+los eventos en lugar del 94,3\,\%, con un retraso mediano de 8~min; cumple los tres
+criterios. En 38 registros reales de UCI, sin etiquetas, emitió 44\,\% menos
+alertas que R1, pero todavía 24,8 por paciente-día: el resultado simulado no se
+traslada a pacientes reales. No es una validación clínica.\par}
+
+\vspace{5pt}
+\noindent{\small\bfseries\textit{Abstract}—Simple-threshold alarms produce many
+non-actionable alerts in understaffed rooms. VitalCore is a software prototype that
+checks the quality of each reading, requires persistence, compares patients with
+their own history and ranks them by priority, stating the reasons for each alert.
+The first version lowered false alerts but lost more sensitivity than the pre-set
+margin. The second, with redesigned rules and new seeds, was evaluated on 60
+simulated scenarios (300 events). Against the single-parameter reference (R1) it
+raised 0.024 false alerts per patient-hour instead of 0.831 and detected 99.3\,\% of
+events instead of 94.3\,\%, with a median delay of 8~min, meeting all three
+criteria. On 38 real, unlabeled ICU records it raised 44\,\% fewer alerts than R1,
+but still 24.8 per patient-day: the simulated result does not transfer to real
+patients. This is not a clinical validation.\par}
+
+\section{Introducción}
+
+\lettrine[lines=2,findent=1pt,nindent=0pt]{L}{os} signos vitales son la base
+de las herramientas con que los hospitales reconocen el deterioro clínico de
+un paciente. El National Early Warning Score~2 (NEWS2), adoptado en el Reino
+Unido, asigna un puntaje a la frecuencia respiratoria, la saturación de
+oxígeno, la presión arterial sistólica, la frecuencia de pulso, el nivel de
+conciencia y la temperatura, añade un puntaje por el uso de oxígeno
+suplementario y fija en un valor agregado de 5 o más el umbral clave para una
+respuesta clínica urgente \citep{rcp2017}.
+
+En el Perú, muchos pacientes agudos permanecen horas o días en las salas de
+observación de los servicios de emergencia. En un operativo realizado en 16
+hospitales del Ministerio de Salud (Minsa) de Lima, la Contraloría General de
+la República constató que en 12 de ellos los pacientes permanecen en la Sala
+de Observación 12 o más horas, con proporciones de hasta 94\,\% en el Hospital
+Lima Este–Vitarte; además, encontró pacientes atendidos en los pasillos de
+tres hospitales, la ausencia de 117 equipos biomédicos esenciales para
+emergencias y 42 equipos inoperativos \citep{gestion2026a}. En cinco hospitales
+de EsSalud de Lima y Callao, la misma entidad informó que, en promedio, el
+60\,\% de los pacientes en observación permanece allí 12 horas o
+más \citep{gestion2026b}. Un estudio en el servicio de emergencia del Hospital
+Nacional Edgardo Rebagliati Martins registró 51\,294 atenciones entre enero y
+marzo de 2019; 6683 pacientes pasaron a observación, con una estancia media
+de 5,7 días y una mortalidad de 9\,\% entre los admitidos \citep{taype2020}.
+
+Esta demanda recae sobre una dotación limitada de personal. En 2017 el país
+contaba con 31,88 profesionales de la salud por cada 10\,000 habitantes, por
+debajo del valor mínimo de 44,5 que los autores citan como referencia de la
+Organización Mundial de la Salud \citep{inga2019}. En una supervisión de la
+Defensoría del Pueblo a 149 hospitales del país, recogida
+en \citet{ponce2017}, el personal de enfermería se consideró insuficiente para
+atender la demanda en el 60,7\,\% de los casos, y el 52,3\,\% de los servicios
+de emergencia supervisados no contaba con equipamiento suficiente.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_contexto}
+\caption{El problema en cifras publicadas. Cada barra tiene su propia población;
+no son comparables entre sí. Fuentes:
+ \citep{gestion2026b,ponce2017,drew2014}.}
+\label{fig:ctx}
+\end{figure}
+
+Incorporar monitores no resuelve el problema por sí solo. En unidades de
+cuidados intensivos (UCI), donde el monitoreo continuo es habitual, se han
+medido casi doscientas alarmas audibles por cama y por día, con una alta
+proporción de falsos positivos \citep{drew2014}; la insensibilización del
+personal frente a ese volumen, conocida como fatiga de alarmas, ha sido
+señalada como un riesgo para la seguridad del paciente \citep{tjc2013}. Llevar
+alarmas basadas en umbrales simples a salas con muchos pacientes y poco
+personal podría reproducir esa carga.
+
+Este trabajo presenta VitalCore, un prototipo de software que ordena la revisión de
+varios pacientes a partir de sus signos vitales e indica los motivos de cada
+alerta. No emite diagnósticos: la decisión queda a cargo del personal de salud.
+
+\textbf{Aporte y alcance.} El aporte es una cadena causal y trazable (control de
+calidad, detección con persistencia y contexto, y priorización) junto con un
+protocolo reproducible que la compara con referencias explícitas. La evaluación
+principal usa solo series simuladas. Como verificación se mide además la cantidad de
+alertas en señales reales, públicas y desidentificadas. El sistema no se conecta a
+equipos médicos y no se valida su desempeño clínico.
+
+\textbf{Normas y guías relacionadas.} El NEWS2 \citep{rcp2017} es la guía
+clínica de la que provienen los umbrales de las referencias de comparación.
+La norma IEC~60601-1-8 \citep{iec60601} establece requisitos para los sistemas
+de alarma de los equipos electromédicos y define prioridades de alarma según
+su urgencia; VitalCore toma de ella solo la idea de ordenar por urgencia y no
+pretende cumplirla, porque es software de simulación y no un equipo médico.
+Para una etapa con datos reales, la Ley N.º~29733 y su
+reglamento \citep{ley29733,ds016} tratan los datos de salud como datos
+sensibles, y el Reglamento de la Ley Marco de Telesalud \citep{ds005} define
+el telemonitoreo. Este trabajo solo usa datos simulados y una base pública desidentificada, pero esas normas
+condicionarían cualquier uso posterior con datos reales.
+
+
+
+La Sección~II presenta antecedentes, problema, objetivos e hipótesis; la~III, la
+metodología; y la~IV, los resultados. Luego van las conclusiones, las
+recomendaciones y el anexo de reproducción.
+
+\section{Antecedentes}
+
+\subsection{Revisión Teórica y Nacional}
+\textbf{Puntajes de Alerta Temprana.} Smith et al. \citeyearpar{smith2013} evaluaron el NEWS sobre 198\,755 conjuntos de
+observaciones de 35\,585 hospitalizaciones médicas agudas. El área bajo la
+curva ROC (AUROC) para predecir, dentro de las 24~horas siguientes, la muerte
+fue de 0,894; el ingreso no previsto a UCI, de 0,857; y el paro cardíaco, de
+0,722. En los tres desenlaces el NEWS superó a otros 33 puntajes de alerta
+temprana. Su versión actual, el NEWS2, clasifica el riesgo clínico en cuatro
+niveles: bajo (agregado de 0 a 4), bajo-medio (un parámetro individual con
+puntaje~3), medio (5 a 6) y alto (7 o más) \citep{rcp2017}.
+
+Estos puntajes se calculan con las observaciones de un instante y su
+desempeño depende de la población. Un metaanálisis de 21 estudios, con
+107\,008 participantes con infección atendidos fuera de la UCI, obtuvo para el
+NEWS una sensibilidad agrupada de 0,71, una especificidad de 0,60 y un área
+bajo la curva de 0,70 en la predicción de mortalidad \citep{zhang2021}.
+
+\textbf{Fatiga de Alarmas.} Drew et al. \citeyearpar{drew2014} registraron durante 31 días a 461 pacientes
+consecutivos en cinco UCI de adultos con 77 camas. Contabilizaron 2\,558\,760
+alarmas, equivalentes a 187 alarmas audibles por cama y por día, y
+encontraron que el 88,8\,\% de las 12\,671 alarmas de arritmia anotadas eran
+falsos positivos. La Joint Commission \citeyearpar{tjc2013} reportó 98 eventos
+relacionados con alarmas entre 2009 y junio de 2012, de los cuales 80
+terminaron en muerte, y advirtió que, al ser de reporte voluntario, la cifra
+probablemente subestima el problema. En una UCI estudiada por Andrade-Méndez
+et al. \citeyearpar{andrade2020}, el 42,6\,\% de las alarmas no recibió respuesta del
+personal y solo el 7,5\,\% tuvo una relevancia clínica alta.
+
+Para impulsar soluciones algorítmicas, el reto PhysioNet/Computing in
+Cardiology Challenge de 2015 publicó 1250 alarmas de arritmias
+potencialmente mortales, tomadas de monitores de tres fabricantes en cuatro
+hospitales; 38 equipos presentaron 215 propuestas para reducir las falsas
+alarmas \citep{clifford2016}. Este reto se centró en formas de onda de UCI; no
+abordó la priorización de varios pacientes a partir de signos vitales
+muestreados.
+
+\textbf{Calidad de Señal y Monitoreo Fuera de la UCI.} Las lecturas obtenidas con sensores portátiles pueden degradarse por
+movimiento, contacto deficiente o pérdida de conexión. Orphanidou
+et al. \citeyearpar{orphanidou2015} propusieron un índice de calidad de señal para
+electrocardiograma (ECG) y fotopletismograma (PPG) obtenidos con dispositivos
+portátiles en pacientes hospitalizados que podían caminar; frente a un
+etiquetado manual, alcanzaron una sensibilidad de 94\,\% y una especificidad de
+97\,\% en ECG, y de 91\,\% y 95\,\% en PPG.
+
+Una revisión sistemática de 27 estudios sobre 13 dispositivos inalámbricos
+para monitoreo continuo de signos vitales en adultos hospitalizados no halló
+estudios grandes y bien controlados que demostraran un beneficio clínico
+significativo, e identificó pérdidas de datos y artefactos atribuidos a
+fallas de conexión inalámbrica o a la pérdida de contacto con la
+piel \citep{leenen2020}. Estos resultados indican que un sistema de monitoreo
+debe tratar explícitamente la calidad y la ausencia de datos, en lugar de
+asumir lecturas completas y confiables.
+
+\textbf{Antecedentes en el Perú.} En la Universidad Nacional de Trujillo, Bejarano Reyes y Manzano
+Ramos \citeyearpar{bejarano2021} implementaron un prototipo de bajo costo que mide
+pulso, saturación de oxígeno y temperatura con sensores MAX30102 y MLX90614,
+y envía los datos a la plataforma ThingSpeak. Lo validaron con un solo sujeto
+frente a equipos comerciales y no implementaron alarmas.
+Cabanillas-Carbonell y Zapata-Paulini \citeyearpar{cabanillas2019} propusieron un
+sistema no invasivo que envía alertas preventivas al paciente y alertas de
+emergencia al paciente y al médico, orientado a personas con enfermedades
+respiratorias o cardiovasculares que se monitorean fuera del establecimiento
+de salud. En el plano normativo, el Reglamento de la Ley Marco de Telesalud
+define el telemonitoreo como la monitorización o seguimiento a distancia de
+la persona usuaria en las instituciones prestadoras de servicios de
+salud \citep{ds005}.
+
+Los trabajos nacionales revisados se concentran en la adquisición y
+transmisión de signos vitales de un paciente. En diciembre de 2026 se buscó en
+el repositorio nacional ALICIA (CONCYTEC) con los términos «alerta temprana
+signos vitales», «monitoreo signos vitales alertas», «priorización de
+pacientes signos vitales», «fatiga de alarmas» y «early warning score». Dos de
+los resultados se relacionan con este trabajo. Rodríguez Riveros \citeyearpar{rodriguez2025}
+desarrolló un notificador que detecta anomalías en series de signos vitales
+expuestas con el estándar HL7 FHIR, mediante reglas estadísticas y clínicas
+sobre una arquitectura de eventos con Apache Kafka. Vásquez
+Uriarte \citeyearpar{vasquez2024} estudió la relación entre la fatiga por alarmas y
+el estrés percibido por el personal de enfermería de una unidad de cuidados
+intensivos de un hospital público de Lima, lo que documenta el problema en el
+país. Ninguno de los trabajos encontrados evaluó, frente a una referencia, la
+priorización simultánea de varios pacientes considerando la calidad de las
+lecturas y la persistencia de las alteraciones. Como antecedente propio, el equipo desarrolló un prototipo de
+visualización y priorización de señales de riesgo durante un hackathon de
+salud; VitalCore retoma esa experiencia y la orienta hacia el procesamiento
+temporal, la calidad de datos y la evaluación reproducible.
+
+\textbf{Marco Teórico.} \textit{Línea base robusta.} La línea base individual de cada paciente se
+estima con la mediana $m$ y la desviación absoluta mediana (MAD) de sus
+lecturas válidas recientes. El puntaje $z$ modificado,
+$z = 0{,}6745\,(x-m)/\mathrm{MAD}$, resiste a los valores atípicos que
+distorsionarían la media y la desviación estándar, y suele compararse con un
+límite de 3,5 \citep{iglewicz1993}.
+
+\textit{Persistencia y calidad.} La persistencia exige que una alteración
+aparezca en al menos $k$ de las $w$ últimas lecturas válidas, de modo que un
+valor aislado no basta para alertar; como contrapartida, introduce un retraso
+de hasta $w$ intervalos de muestreo. La calidad de señal obliga a resolver,
+antes de la interpretación fisiológica, si una lectura es inválida, duplicada,
+ruidosa, retrasada o ausente \citep{orphanidou2015,leenen2020}.
+
+\textit{Inferencia.} Como los esquemas se ejecutan sobre las mismas semillas,
+las comparaciones son pareadas por escenario. El remuestreo bootstrap de los
+escenarios estima intervalos de confianza sin suponer una distribución, la
+prueba de rangos con signo de Wilcoxon contrasta diferencias pareadas, y el
+intervalo de Wilson acota proporciones cercanas a 0 o~1. Para la
+sensibilidad se usa un criterio de no inferioridad: se acepta una pérdida
+siempre que el límite inferior de su intervalo no cruce un margen fijado.
+
+
+
+\subsection{Situación Problemática}
+Las cifras de la Sección~I describen salas de observación con estancias
+prolongadas, personal insuficiente y carencias de
+equipamiento \citep{gestion2026a,gestion2026b,taype2020,inga2019,ponce2017}.
+En ese escenario, el personal debe decidir de forma continua a qué paciente
+revisar primero. Una lectura aislada no basta para esa decisión: un valor
+anormal puede deberse a un artefacto, a la actividad del paciente o a un
+cambio fisiológico real, y la falta de lecturas no equivale a estabilidad.
+Las alarmas por umbral simple tienden a generar alertas no
+accionables \citep{drew2014,andrade2020}, y los puntajes de un instante no
+representan explícitamente la evolución ni la calidad de los
+datos \citep{zhang2021,leenen2020}.
+
+Ese escenario organizacional se traduce en variables medibles dentro del
+simulador: el número de pacientes por turno $P$ (carga de trabajo), el
+intervalo entre lecturas y las pérdidas de datos (calidad), las falsas
+alertas por paciente-hora (volumen de alertas no accionables), el retraso de
+detección de los eventos inyectados y la posición del paciente con evento en
+la lista de prioridades. Estas variables permiten comparar esquemas de alerta
+en condiciones controladas; no permiten inferir eficacia clínica ni
+resultados en pacientes.
+
+
+
+No se dispone de mediciones propias de un hospital: el tiempo real de revisión en
+una sala peruana queda por medir y se propone en las recomendaciones.
+
+\subsection{Problema a Resolver}
+\noindent Excesiva generación de alertas fisiológicas no accionables al priorizar
+simultáneamente pacientes de salas de observación, sin una evaluación suficiente de
+la calidad de señal, la persistencia y el contexto que preserve la detección
+oportuna de eventos relevantes.
+
+\subsection{Objetivos}
+\textbf{General.} Evaluar, mediante simulación reproducible, un sistema de alertas y
+priorización multipaciente que reduzca las falsas alertas y cuantifique su efecto
+sobre la sensibilidad y el retraso de detección frente a referencias basadas en
+NEWS2.
+
+\textbf{Específicos} (indicadores en la Tabla~\ref{tab:oe}):
+\begin{enumerate}[label=OE\arabic*.,leftmargin=2.4em,labelsep=0.4em]
+\item Implementar y verificar un simulador multipaciente reproducible con eventos y
+defectos etiquetados.
+\item Evaluar la detección de defectos de calidad por tipo, sin usar información
+futura.
+\item Medir la sensibilidad, las falsas alertas y el retraso del detector.
+\item Verificar la trazabilidad y el ordenamiento con eventos simultáneos.
+\item Comparar VitalCore con R1 y R2 mediante pruebas pareadas y un criterio previo
+de no inferioridad.
+\end{enumerate}
+
+\subsection{Hipótesis y Justificación}
+\textbf{Hipótesis.} Incorporar calidad de lecturas, persistencia, historial
+individual, corroboración y actividad reduce las falsas alertas por paciente-hora
+frente a referencias parciales basadas en NEWS2, con un aumento acotado del retraso y
+sin perder más sensibilidad que el margen de no inferioridad.
+
+\textbf{Justificación.} \textit{Técnica:} el proyecto integra procesamiento de series temporales,
+tratamiento de datos faltantes y ruidosos, reglas interpretables y evaluación
+cuantitativa, temas propios de las telecomunicaciones y del procesamiento de
+señales. \textit{Social:} las salas de observación de los hospitales públicos
+concentran pacientes de riesgo durante periodos prolongados con recursos
+limitados \citep{gestion2026a,gestion2026b,taype2020}; una herramienta que
+reduzca alertas no accionables y explique cada prioridad podría aprovechar
+mejor el tiempo del personal. \textit{Académica:} la evaluación con escenarios
+etiquetados y referencias explícitas permite medir el aporte de cada
+componente, en lugar de describir solo el funcionamiento del prototipo.
+
+
+
+% ---------- Tabla I (ancho completo) --------------------------------
+\begin{table*}[!t]
+\caption{Fórmula, protocolo y evidencia de logro de los objetivos específicos}
+\label{tab:oe}
+\centering\tab
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.04\textwidth}p{0.335\textwidth}p{0.315\textwidth}p{0.235\textwidth}@{}}
+\toprule
+\textbf{Obj.} & \textbf{Fórmula del indicador} & \textbf{Protocolo} & \textbf{Evidencia de logro}\\
+\midrule
+OE1 & $R = N_{\mathrm{id}}/N_{\mathrm{sem}}$, con $N_{\mathrm{id}}$: semillas
+cuya segunda ejecución reproduce exactamente las series, y $N_{\mathrm{sem}}$:
+semillas probadas. &
+Ejecutar cada semilla dos veces con la misma configuración (número de
+pacientes $P$ y duración $T$) y comparar las series generadas y las etiquetas
+de eventos. &
+$R = 1$ en todas las semillas; archivo de configuración y registro de
+ejecuciones.\\[2pt]
+OE2 & $S_{\mathrm{cal}} = D_{\mathrm{det}}/D_{\mathrm{iny}}$;
+$FP_{\mathrm{cal}} = L_{\mathrm{mal}}/L_{\mathrm{val}}$, con $D$: defectos
+detectados e inyectados, $L_{\mathrm{mal}}$: lecturas válidas marcadas como
+defectuosas y $L_{\mathrm{val}}$: lecturas válidas. &
+Inyectar defectos de los seis tipos en posiciones conocidas y comparar el
+estado de calidad asignado con la etiqueta del generador, por tipo de defecto. &
+Tabla de detección por tipo de defecto; $S_{\mathrm{cal}}$ y
+$FP_{\mathrm{cal}}$ con intervalo de Wilson de 95\,\%.\\[2pt]
+OE3 & $\Sev = E_{\mathrm{det}}/E_{\mathrm{iny}}$;
+$\FA = A_{\mathrm{fal}}/(P\cdot T)$, con $E$: eventos detectados e inyectados,
+$A_{\mathrm{fal}}$: episodios de alerta del paciente fuera de las ventanas de
+sus propios eventos, $P$: pacientes y $T$: horas simuladas. &
+En el conjunto de prueba, un evento se detecta si hay alerta del paciente
+entre su inicio y su fin más una tolerancia; se cuentan episodios de alerta,
+no alertas repetidas. &
+$\Sev$ con intervalo de Wilson y $\FA$ como media de los escenarios; aporte
+de cada componente al quitarlo.\\[2pt]
+OE4 & $C_{\mathrm{mot}} = A_{\mathrm{mot}}/A_{\mathrm{tot}}$; $\mathit{Pos}$:
+mejor posición del paciente con evento en la lista durante el evento;
+$\mathit{Inv}$: fracción de minutos-evento con un paciente sin evento por
+encima, con $A_{\mathrm{mot}}$: alertas con motivo registrado y
+$A_{\mathrm{tot}}$: alertas emitidas. &
+Registrar la lista en cada instante de evaluación; para cada evento, tomar la
+mejor posición del paciente durante su duración; repetir con eventos
+simultáneos; auditar una muestra con otra implementación. &
+$C_{\mathrm{mot}} = 100\,\%$; mediana de $\mathit{Pos}$, proporción de
+eventos en las primeras posiciones e $\mathit{Inv}$; muestra auditada.\\[2pt]
+OE5 & $\Delta\FA = \FA_{\mathrm{ref}} - \FA_{\VC}$;
+$\Delta\Sev = S_{\mathrm{ev},\VC} - S_{\mathrm{ev},\mathrm{ref}}$;
+$\Delta R = \overline{R_{\VC,j} - R_{\mathrm{ref},j}}$, con $R_j$: mediana
+por escenario $j$ del retraso $t_{\mathrm{det}} - t_{\mathrm{ini}}$. &
+Ejecutar las referencias y el prototipo sobre las mismas semillas; calcular
+diferencias pareadas por escenario, intervalos de 95\,\% por remuestreo
+bootstrap y la prueba de rangos con signo de Wilcoxon. &
+Tabla comparativa con intervalos de 95\,\% de $\Delta\FA$, $\Delta\Sev$ y
+$\Delta R$ frente a cada referencia; criterios de la Sección~III-F.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+\section{Metodología}
+
+\subsection{Alcance y Requisitos de Diseño}
+VitalCore usa frecuencia cardíaca (FC), saturación de oxígeno
+(SpO\textsubscript{2}), frecuencia respiratoria (FR) y un indicador de actividad. Es
+un prototipo académico, no un dispositivo médico.
+
+El diseño cumple cinco requisitos. (1) \textit{Causalidad:} el detector solo
+usa lecturas con hora de disponibilidad anterior o igual al instante de
+evaluación. (2) \textit{Calidad de datos:} se reconocen lecturas inválidas,
+duplicadas, ruidosas, retrasadas o ausentes antes del análisis fisiológico.
+(3) \textit{Separación de alertas:} una pérdida de señal genera una alerta
+técnica y un estado de información insuficiente, no una alerta fisiológica.
+(4) \textit{Trazabilidad:} cada alerta y cada posición en la lista registran
+la variable, la evolución, la persistencia y las señales que las justifican.
+(5) \textit{Evaluación reproducible:} el generador conoce los eventos
+inyectados, pero el detector no accede a esas etiquetas. La Fig.~\ref{fig:arq}
+muestra la arquitectura.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,fill=gray!8,minimum width=2.15cm,minimum height=0.85cm,
+              align=center},
+  ev/.style={box,fill=gray!22},
+  >={Stealth[length=4pt]}, node distance=0.45cm and 0.42cm]
+\node[box] (sim) {Simulador\\multipaciente};
+\node[box,right=of sim] (cal) {Calidad\\de datos};
+\node[box,right=of cal] (ind) {Análisis\\individual};
+\node[box,below=1.0cm of ind] (con) {Análisis\\conjunto y\\actividad};
+\node[box,below=1.0cm of cal] (pri) {Priorización\\trazable};
+\node[ev,below=1.0cm of pri,xshift=-1.30cm] (eva) {Evaluador};
+\node[box,below=1.0cm of pri,xshift=1.30cm] (vis) {Visualización};
+\draw[->] (sim) -- (cal);
+\draw[->] (cal) -- (ind);
+\draw[->] (ind) -- (con);
+\draw[->] (con) -- (pri);
+\draw[->] (cal) -- node[right,font=\tiny\itshape,align=left]{alerta\\técnica} (pri);
+\draw[->] (pri.south) ++(-0.3,0) |- ++(0,-0.35) -| (eva.north);
+\draw[->] (pri.south) ++(0.3,0) |- ++(0,-0.35) -| (vis.north);
+\node[font=\tiny\itshape,align=right,anchor=east] at ([xshift=-2pt,yshift=-6pt]pri.south west) {alertas y\\prioridades};
+\draw[->,dashed] (sim.south) -- node[left,font=\tiny\itshape]{etiquetas} (sim.south |- eva.west) -- (eva.west);
+\end{tikzpicture}
+\caption{Arquitectura de VitalCore. Las etiquetas de los escenarios solo
+llegan al evaluador.}
+\label{fig:arq}
+\end{figure}
+
+
+
+\subsection{Generador de Escenarios (OE1)}
+El simulador avanza un reloj común con paso $\Delta t = 1$~min y usa una
+semilla única para generar $P$ pacientes. La lectura de la variable $v$ del
+paciente $i$ se modela como~\eqref{eq:modelo}:
+\begin{equation}
+x_{v,i}(t) = b_{v,i} + \varepsilon_{v,i}(t) + \alpha_v\, a_i(t)
+ + \Delta_{v,k}\, g_k(t)
+\label{eq:modelo}
+\end{equation}
+donde $b$ es la línea base individual, sorteada dentro de la banda de puntaje
+0 del NEWS2 \citep{rcp2017}; $\varepsilon$ es ruido autorregresivo de primer
+orden, $\varepsilon(t) = \varphi\,\varepsilon(t-1) + \eta(t)$;
+$a(t)\in\{0,1\}$ indica actividad moderada o alta y $\alpha_v$ es su efecto,
+distinto de cero solo para FC y FR; y $\Delta_{v,k}\,g_k(t)$ es la
+contribución del evento $k$, con $g_k(t)\in[0,1]$ una rampa de subida, una
+meseta y una bajada.
+
+Se inyectan dos clases de eventos etiquetados: \textit{evidentes}, en que el
+valor medio de un parámetro alcanza la banda de puntaje~3 del NEWS2 (por
+ejemplo, SpO\textsubscript{2}~$\le$~91\,\%), y \textit{sutiles}, en que al
+menos dos parámetros se desvían a la vez y el valor medio de ninguno alcanza
+esa banda; por el ruido, algunas lecturas individuales de un evento sutil sí
+pueden alcanzar el puntaje~3. También se inyectan situaciones que no son
+eventos: episodios de actividad, artefactos de movimiento de duración breve y
+defectos de calidad (lecturas fuera de rango, duplicadas, retrasadas, ruidosas
+y pérdidas de señal) en posiciones conocidas. Cada lectura tiene una hora de
+medición y una hora de disponibilidad, y el detector solo ve las lecturas ya
+disponibles.
+
+Cada escenario simula $P = 20$ pacientes durante
+$T = 12$~h con una lectura por variable y por minuto. Las líneas base se
+sortean en FC de 55 a 85~lpm, SpO\textsubscript{2} de 96 a 99\,\% y FR de 13
+a 19~rpm, y el ruido tiene $\varphi = 0{,}8$ y desviaciones de 2,5~lpm,
+0,5\,\% y 0,8~rpm. Se inyectan tres eventos evidentes y dos sutiles en
+pacientes distintos, cada uno de 60 a 110~min con subida y bajada de 10~min;
+en los evidentes, SpO\textsubscript{2} baja a 86--90\,\%, FC sube a
+133--150~lpm o FR sube a 26--31~rpm, y en los sutiles dos o tres variables se
+desvían (FC de $+22$ a $+32$~lpm, FR de $+4$ a $+7$~rpm,
+SpO\textsubscript{2} de $-2{,}5$ a $-4{,}5$ puntos). Los episodios de
+actividad (en promedio 2 por paciente, de 10 a 30~min, con subida y bajada
+de 3~min) elevan FC en 15--35~lpm y FR en 3--7~rpm, y el indicador de
+actividad reconoce el 90\,\% de ellos. Se inyectan además, en promedio, 1,5
+pérdidas de señal por paciente (8 a 25~min, en las tres variables), 3
+artefactos de movimiento de 1 a 3~min en una variable y, por lectura,
+0,2\,\% de lecturas inválidas, 0,3\,\% de duplicadas, 1\,\% de retrasadas (6 a
+15~min) y 0,4\,\% de saltos aislados. Las lecturas se redondean a enteros,
+como en la pantalla de un monitor.
+
+
+
+\textbf{Datos externos, sin ajustar el detector.} (a) \textit{RISA Data
+V1.0} \citep{risa2026}: 255 atenciones de observación, sintético y sin etiquetas, con
+una lectura cada 20~min. Incluye temperatura y presión, que se analizan aparte. (b)
+\textit{MIMIC-III Waveform Database} \citep{moody2020,goldberger2000}: registros
+reales y desidentificados de UCI. De la lista de adultos se tomó un registro cada 397
+hasta reunir 40 con las tres señales y al menos 8~h; se usaron las primeras 24~h, a
+una lectura por minuto. Dos se excluyeron por tener menos de la mitad de los minutos
+con lectura. El procedimiento se escribió antes de calcular alertas.
+
+\subsection{Control de Calidad (OE2)}
+Cada lectura recibe un estado: válida, dudosa, inválida o ausente. Se declara
+\textit{inválida} si cae fuera del rango plausible (FC de 20 a 250~lpm, FR de
+2 a 60~rpm, SpO\textsubscript{2} de 50\,\% a 100\,\%) o si duplica paciente,
+variable y hora de medición. Se marca como \textit{dudosa} si llega con una
+demora mayor que $\tau_{\mathrm{ret}}$ o si el salto respecto a la lectura
+válida anterior supera un límite $L_v$ por variable. Se declara
+\textit{ausente} cuando el tiempo desde la última lectura válida supera 3
+veces el intervalo esperado; entonces se emite una alerta técnica y el
+paciente pasa al estado de información insuficiente, sin generar una alerta
+fisiológica. Solo las lecturas válidas alimentan la línea base y la
+detección; las dudosas se descartan, pero quedan registradas para el
+nivel de confianza de la Sección~III-D.
+
+
+
+\subsection{Detección Fisiológica (OE3)}
+\textbf{Evidencias.} En el instante $t$, con las lecturas válidas ya disponibles:
+(a) el \textit{puntaje} $s_v$ según las bandas del NEWS2 (Tabla~\ref{tab:news}); (b)
+la \textit{desviación} respecto al historial, si $|z_t|>z_c$ y $|x_t-m_t|>\delta_v$;
+(c) la \textit{persistencia}, $I_v=1$ si al menos $k$ de las $w$ últimas lecturas son
+candidatas ($s_v\ge 2$ o desviadas), y la \textit{persistencia larga}, $L_v=1$ si lo
+son 9 de 10; y (d) la \textit{actividad}, $A=1$ si hay actividad, el cambio de FC y FR
+no supera 40~lpm ni 8~rpm y SpO\textsubscript{2} no persiste. La alerta
+sigue~\eqref{eq:alerta}:
+\begin{equation}
+\begin{aligned}
+\text{crítica:} &\quad \exists v:\; I_v \wedge s_v=3 \wedge (v=\mathrm{SpO_2} \vee \neg A)\\
+\text{SpO}_2\text{:} &\quad I_{\mathrm{SpO_2}} \wedge (I_{\mathrm{FC}} \vee I_{\mathrm{FR}})\\
+\text{FC y FR:} &\quad L_{\mathrm{FC}} \wedge L_{\mathrm{FR}} \wedge \neg A
+\end{aligned}
+\label{eq:alerta}
+\end{equation}
+Basta una de las tres reglas. El puntaje~\eqref{eq:S} ya no decide la alerta: solo
+ordena la lista, con $c$ como número de otras variables persistentes:
+\begin{equation}
+S = 10\, s_{\max} + 20 + 15\min(c,2)
+\label{eq:S}
+\end{equation}
+
+\textbf{Qué cambió frente a la v1.} (1) La línea base usa 120 lecturas e ignora las 30
+más recientes; antes incluía el propio deterioro y se acostumbraba a él. (2) Dos
+variables desviadas pueden alertar sin puntaje~3. (3) Una lectura dudosa ya no apaga
+la alerta: baja su nivel de confianza. (4) El personal puede asignar a un paciente la
+escala~2 de SpO\textsubscript{2} del NEWS2; el sistema nunca la infiere.
+
+\textbf{Calibración.} Se probaron 48 combinaciones con las semillas 1001 a 1030 y se
+eligió, con una regla escrita antes, la de menor $\FA$ con $\Sev\ge 0{,}95$ en el
+escenario estándar y $\ge 0{,}90$ en el de deterioro lento: $k=4$, $w=5$, persistencia
+larga 9 de 10 y línea base de 120 lecturas. El resto se fijó por diseño:
+$z_c=3{,}5$ y $\delta_v=(12$~lpm; 2,5\,\%; 4~rpm$)$.
+
+\begin{table}[t]
+\caption{Bandas del NEWS2 usadas como referencia \citep{rcp2017}}
+\label{tab:news}
+\centering\tab
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Puntaje} & \textbf{3} & \textbf{2} & \textbf{1} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3}\\
+\midrule
+FR (rpm) & $\le 8$ & & 9--11 & 12--20 & & 21--24 & $\ge 25$\\
+SpO\textsubscript{2} (\%) & $\le 91$ & 92--93 & 94--95 & $\ge 96$ & & & \\
+FC (lpm) & $\le 40$ & & 41--50 & 51--90 & 91--110 & 111--130 & $\ge 131$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\textbf{Referencias.} R1 alerta cuando una lectura alcanza el puntaje~3. R2 alerta
+cuando el agregado de FC, SpO\textsubscript{2} y FR es 5 o más. Ambas son
+\textit{referencias parciales basadas en NEWS2}: no incluyen presión, temperatura,
+conciencia ni oxígeno suplementario. Se añade una referencia más exigente, R1 con
+nuestro control de calidad y persistencia, similar a un retardo de alarma.
+
+\subsection{Priorización y Trazabilidad (OE4)}
+La lista contiene a los pacientes con alerta en los últimos 10~min, ordenados por $S$
+y, en empate, por antigüedad. Cada entrada muestra la regla, el valor actual y el
+habitual, la persistencia y la confianza. Las alertas técnicas van en una lista
+aparte. Un tablero web reproduce los escenarios y permite atender, posponer o escalar
+cada alerta. Una segunda implementación de las reglas audita 180 instantes:
+60 alertas verdaderas, 60 falsas y 60 sin alerta.
+
+\subsection{Protocolo de Evaluación y Criterios (OE5)}
+La prueba usa las semillas 3001 a 3060, nuevas y evaluadas una sola vez: 60 escenarios
+y 300 eventos (180 evidentes y 120 sutiles). Otras semillas nuevas evalúan eventos
+simultáneos, sensibilidad al simulador y nueve escenarios fuera de las condiciones de
+diseño. Un evento se detecta si hay alerta entre su inicio y su fin más 10~min; las
+alertas fuera de esas ventanas son falsas.
+
+La hipótesis se respalda si, frente a R1 y a R2, el IC de 95\,\% (bootstrap pareado de
+10\,000 remuestreos) cumple a la vez: (i) $\Delta\FA>0$; (ii) $\Delta R\le 5$~min; y
+(iii) $\Delta\Sev\ge -0{,}10$. Son los mismos criterios de la v1.
+
+\section{Análisis de Resultados}
+
+\subsection{Cumplimiento por Objetivo}
+La Tabla~\ref{tab:matriz} resume los dictámenes. La v2 cumple los tres criterios
+frente a ambas referencias; la v1 incumplía el tercero frente a R1, con
+$\Delta\Sev=-0{,}107$ ($-0{,}160$; $-0{,}053$), y ese resultado se mantiene como se
+reportó.
+
+\begin{table*}[t]
+\caption{Matriz por objetivo: métrica, resultado, criterio y dictamen (semillas 3001--3060)}
+\label{tab:matriz}
+\centering\tab
+\input{tablas/matriz.tex}
+\end{table*}
+
+\subsection{Calidad de las Lecturas (OE2)}
+\begin{table}[t]
+\caption{Detección de defectos de calidad}
+\label{tab:cal}
+\centering\tab
+\input{tablas/calidad.tex}
+\end{table}
+La detección es casi completa (Tabla~\ref{tab:cal}), pero los defectos se generan con
+reglas conocidas: no predice el desempeño con datos reales.
+
+\subsection{Balance entre Detección y Falsas Alertas (OE3 y OE5)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_balance}
+\caption{Eventos detectados frente a falsas alertas (IC 95\,\% de Wilson).}
+\label{fig:bal}
+\end{figure}
+\begin{table}[t]
+\caption{Resultados por esquema y efecto de quitar cada componente de la v2}
+\label{tab:res}
+\centering\tab
+\setlength{\tabcolsep}{4pt}
+\input{tablas/esquemas.tex}
+\end{table}
+En estos 60 escenarios, la v2 emite 0,024 falsas alertas por paciente-hora y R1, 0,831
+(Fig.~\ref{fig:bal}, Tabla~\ref{tab:res}). Equivale a 0,57 y 19,95 por paciente-día.
+Detecta los 180 eventos evidentes y 118 de los 120 sutiles; R1 detecta 103 sutiles.
+
+Cada componente aporta algo distinto: sin la línea base retardada o sin la regla de
+SpO\textsubscript{2} se pierden eventos sutiles (0,79 y 0,75); sin el contexto de
+actividad, las falsas alertas suben a 0,090; sin control de calidad, a 0,045.
+
+\textit{Resultados desfavorables.} La v2 emite más falsas alertas que la v1 (0,017) y
+que R1 con calidad y persistencia (0,016), aunque esta última solo detecta el 71\,\%
+de los eventos (Tabla~\ref{tab:dif}). El nivel de confianza no separa bien las alertas
+verdaderas de las falsas.
+
+\begin{table}[t]
+\caption{Diferencias pareadas de la v2 (media e IC 95\,\%)}
+\label{tab:dif}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\input{tablas/diferencias.tex}
+\end{table}
+
+\textbf{Corrección al artículo entregado.} Se afirmó que la ventaja de R1 «no se debe
+a coincidencias con sus falsas alertas». Es incorrecto. R1 alerta en el 80,3\,\% de
+ventanas equivalentes de pacientes \textit{sin} evento, y la v2 en el 4,2\,\%: buena
+parte de sus aciertos coincide con falsas alertas. Contando solo lecturas genuinas, R1
+detecta el 75,7\,\% de los eventos. Este análisis es posterior y no reemplaza al
+criterio (iii).
+
+\subsection{Priorización con Eventos Simultáneos (OE4)}
+\begin{table}[t]
+\caption{Orden de la lista con 3 a 5 eventos simultáneos}
+\label{tab:sim}
+\centering\tab
+\setlength{\tabcolsep}{4pt}
+\input{tablas/simultaneos.tex}
+\end{table}
+«Pos~$\le 3$» no es informativo con pocos eventos simultáneos; por eso se usa este
+ensayo (Tabla~\ref{tab:sim}). La v2 coloca al paciente entre los $n$ primeros, con $n$
+eventos a la vez, en el 98\,\% de los casos. Con 40 pacientes, uno sin evento lo
+antecede en el 17\,\% de los minutos, algo más que con la v1 (16\,\%).
+
+\subsection{Robustez}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_margen}
+\caption{Diferencia de sensibilidad frente a R1 y margen de no inferioridad.}
+\label{fig:mar}
+\end{figure}
+El margen se respeta en los nueve escenarios difíciles, pero no al duplicar el ruido:
+$-0{,}060$ ($-0{,}107$; $-0{,}013$) (Fig.~\ref{fig:mar}). Con artefactos de 5 a 12~min
+las falsas alertas suben a 0,156: es una limitación sin resolver. En pacientes con
+SpO\textsubscript{2} habitual de 88 a 92\,\%, asignar la escala~2 las baja de 0,417 a
+0,021.
+
+\subsection{Datos Externos}
+\begin{table}[t]
+\caption{Episodios de alerta por paciente-día en datos externos sin etiquetas}
+\label{tab:carga}
+\centering\tab
+\input{tablas/carga.tex}
+\end{table}
+\textbf{Señales reales.} En 807 paciente-horas de UCI, la v2 emite 24,8 episodios por
+paciente-día y R1, 44,3 (Tabla~\ref{tab:carga}): 19,5 menos (IC 95\,\%: 14,4 a 25,3).
+Sigue siendo una carga alta, lejos de los 0,57 de la simulación. Son pacientes graves,
+con valores de puntaje~3 sostenidos, sobre todo en FR. Sin etiquetas no se sabe qué
+alertas son correctas. El 97,6\,\% de las lecturas se clasificó como válido.
+
+\textbf{RISA.} La v2 emite 22 episodios y R1, 101 (78\,\% menos). Al añadir temperatura
+y presión, los momentos con criterio de alerta pasan de 16 a 262 de 19\,430; 242 de
+ellos tienen presión sistólica de puntaje~3. Sin la presión, tanto VitalCore como R1 y
+R2 dejan de ver esos casos.
+
+\subsection{Amenazas a la Validez}
+El simulador y el detector comparten supuestos, por lo que 99,3\,\% no anticipa el
+desempeño con pacientes. La v2 se diseñó después de conocer los resultados de la v1;
+por eso se probó con semillas nuevas. RISA es sintético y MIMIC-III procede de UCI de
+Estados Unidos, no de salas de observación peruanas. Ninguno tiene etiquetas de los
+eventos que aquí se buscan.
+
+\section*{Conclusiones}
+\textbf{General.} En 60 escenarios simulados, VitalCore~v2 redujo las falsas alertas de
+0,831 a 0,024 por paciente-hora frente a R1, sin perder sensibilidad ni aumentar de
+forma relevante el retraso. La hipótesis se respalda frente a R1 y R2 en simulación.
+
+\textbf{Por objetivo.} OE1: 60 de 60 semillas reproducibles. OE2: defectos detectados
+en al menos el 99\,\% de los casos, con defectos de reglas conocidas. OE3: sensibilidad
+de 0,993 y retraso mediano de 8~min. OE4: todas las alertas con motivo y auditoría sin
+diferencias. OE5: tres criterios cumplidos frente a ambas referencias.
+
+\textbf{Límites.} Con señales reales la carga de alertas sigue siendo alta; no se
+resolvieron los artefactos largos ni el ruido duplicado; y faltan la presión, la
+temperatura y las etiquetas clínicas. No es una validación clínica.
+
+\section*{Recomendaciones}
+\textit{Al equipo:} incorporar la presión arterial, límites por paciente y silencio tras
+atender; tratar los artefactos largos con semillas nuevas. \textit{A la FIEE-UNI:}
+facilitar un convenio con un hospital y la revisión de un comité de ética.
+\textit{A los hospitales:} medir primero cuántas alertas reciben y cuánto tardan en
+revisarlas; no usar el prototipo para atender pacientes. \textit{A otros
+investigadores:} publicar señales de salas de observación con eventos etiquetados.
+
+\section*{Agradecimientos y Reconocimientos}
+A la Unidad de Calidad y Acreditación de la FIEE-UNI, al Dr.~Dinau y al jurado por sus
+observaciones, a los organizadores de HealthSignal LATAM por RISA y a PhysioNet por
+MIMIC-III.
+
+\section*{Anexo: Reproducción}
+Código: \url{https://github.com/kevinjunhc/VitalCore}. Python con numpy y scipy.
+\begin{itemize}
+\item v1: \texttt{python -m vitalcore.run\_all}
+\item v2: \texttt{python -m vitalcore.v2.run todo}
+\item Datos externos: \texttt{python -m vitalcore.v2.datos}
+\item Pruebas: \texttt{python -m pytest}
+\end{itemize}
+{\raggedright Protocolos escritos antes de cada prueba: \texttt{docs/protocolo\_v2.md} y
+\texttt{docs/protocolo\_datos.md}.\par}
+
+\renewcommand{\refname}{Referencias Bibliográficas}
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1pt}
+
+\bibitem[Andrade-Méndez et~al.(2020)]{andrade2020} Andrade-Méndez, B., Arias-Torres, D. O., y Gómez-Tovar, L. O. (2020). Alarm fatigue in the intensive care unit: Relevance and response time. \textit{Enfermería Intensiva (English ed.)}, \textit{31}(3), 147–153. \url{https://doi.org/10.1016/j.enfie.2019.11.001}
+
+\bibitem[Bejarano y Manzano(2021)]{bejarano2021} Bejarano Reyes, M. A., y Manzano Ramos, E. A. (2021). Implementación de un sistema de monitoreo a nivel de prototipo de signos vitales: pulso, temperatura y saturación de oxígeno para pacientes. \textit{Interfases}, (14), 17–40. \url{https://doi.org/10.26439/interfases2021.n014.5168}
+
+\bibitem[Cabanillas-Carbonell y Zapata-Paulini(2019)]{cabanillas2019} Cabanillas-Carbonell, M. A., y Zapata-Paulini, J. E. (2019). Non-invasive vital signs monitoring system with real-time caution and emergency alerts. En \textit{2019 E-Health and Bioengineering Conference (EHB)} (pp. 1–4). IEEE. \url{https://doi.org/10.1109/EHB47216.2019.8970047}
+
+\bibitem[Clifford et~al.(2016)]{clifford2016} Clifford, G. D., Silva, I., Moody, B., Li, Q., Kella, D., Chahin, A., Kooistra, T., Perry, D., y Mark, R. G. (2016). False alarm reduction in critical care. \textit{Physiological Measurement}, \textit{37}(8), E5–E23. \url{https://doi.org/10.1088/0967-3334/37/8/E5}
+
+\bibitem[Congreso de la República(2011)]{ley29733} Congreso de la República del Perú. (2011, 3 de julio). \textit{Ley N.º 29733, Ley de Protección de Datos Personales}. Diario Oficial El Peruano.
+
+\bibitem[Drew et~al.(2014)]{drew2014} Drew, B. J., Harris, P., Zègre-Hemsey, J. K., Mammone, T., Schindler, D., Salas-Boni, R., Bai, Y., Tinoco, A., Ding, Q., y Hu, X. (2014). Insights into the problem of alarm fatigue with physiologic monitor devices: A comprehensive observational study of consecutive intensive care unit patients. \textit{PLoS ONE}, \textit{9}(10), e110274. \url{https://doi.org/10.1371/journal.pone.0110274}
+
+\bibitem[Gestión(2026a)]{gestion2026b} Gestión. (2026a, 5 de febrero). \textit{Servicios de emergencia de hospitales de Lima Metropolitana carecen de medicinas y equipos}. \url{https://gestion.pe/peru/contraloria-servicios-de-emergencia-de-hospitales-de-lima-metropolitana-y-callao-carecen-de-medicinas-y-equipos-noticia/}
+
+\bibitem[Gestión(2026b)]{gestion2026a} Gestión. (2026b, 23 de febrero). \textit{Contraloría detecta falta de personal médico y equipos inoperativos en 16 hospitales del Minsa}. \url{https://gestion.pe/peru/politica/contraloria-detecta-falta-de-personal-medico-y-equipos-inoperativos-en-16-hospitales-del-minsa-noticia/}
+
+\bibitem[Goldberger et~al.(2000)]{goldberger2000} Goldberger, A. L., Amaral, L. A. N., Glass, L., Hausdorff, J. M., Ivanov, P. C., Mark, R. G., Mietus, J. E., Moody, G. B., Peng, C.-K., y Stanley, H. E. (2000). PhysioBank, PhysioToolkit, and PhysioNet. \textit{Circulation}, \textit{101}(23), e215–e220. \url{https://doi.org/10.1161/01.CIR.101.23.e215}
+
+\bibitem[HealthSignal LATAM(2026)]{risa2026} HealthSignal LATAM. (2026). \textit{RISA Data V1.0} (versión candidata 1) [Conjunto de datos sintético distribuido a los participantes del reto].
+
+\bibitem[Iglewicz y Hoaglin(1993)]{iglewicz1993} Iglewicz, B., y Hoaglin, D. C. (1993). \textit{How to detect and handle outliers}. ASQC Quality Press.
+
+\bibitem[Inga-Berrospi y Arosquipa(2019)]{inga2019} Inga-Berrospi, F., y Arosquipa Rodríguez, C. (2019). Avances en el desarrollo de los recursos humanos en salud en el Perú y su importancia en la calidad de atención. \textit{Revista Peruana de Medicina Experimental y Salud Pública}, \textit{36}(2), 312–318. \url{https://doi.org/10.17843/rpmesp.2019.362.4493}
+
+\bibitem[IEC(2020)]{iec60601} International Electrotechnical Commission. (2020). \textit{Medical electrical equipment – Part 1-8: General requirements, tests and guidance for alarm systems} (IEC 60601-1-8:2006+AMD1:2012+AMD2:2020).
+
+\bibitem[Leenen et~al.(2020)]{leenen2020} Leenen, J. P. L., Leerentveld, C., van Dijk, J. D., van Westreenen, H. L., Schoonhoven, L., y Patijn, G. A. (2020). Current evidence for continuous vital signs monitoring by wearable wireless devices in hospitalized adults: Systematic review. \textit{Journal of Medical Internet Research}, \textit{22}(6), e18636. \url{https://doi.org/10.2196/18636}
+
+\bibitem[Ministerio de Justicia(2024)]{ds016} Ministerio de Justicia y Derechos Humanos del Perú. (2024, 30 de noviembre). \textit{Decreto Supremo N.º 016-2024-JUS}. Diario Oficial El Peruano. \url{https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ds_016-2024-jus.pdf}
+
+\bibitem[Ministerio de Salud(2021)]{ds005} Ministerio de Salud del Perú. (2021, 23 de enero). \textit{Decreto Supremo N.º 005-2021-SA}. Diario Oficial El Peruano. \url{https://busquedas.elperuano.pe/normaslegales/decreto-supremo-que-aprueba-el-reglamento-de-la-ley-n-30421-decreto-supremo-n-005-2021-sa-1922320-2/}
+
+\bibitem[Moody et~al.(2020)]{moody2020} Moody, B., Moody, G., Villarroel, M., Clifford, G. D., y Silva, I. (2020). \textit{MIMIC-III Waveform Database} (versión 1.0) [Conjunto de datos]. PhysioNet. \url{https://doi.org/10.13026/c2607m}
+
+\bibitem[Orphanidou et~al.(2015)]{orphanidou2015} Orphanidou, C., Bonnici, T., Charlton, P., Clifton, D., Vallance, D., y Tarassenko, L. (2015). Signal-quality indices for the electrocardiogram and photoplethysmogram: Derivation and applications to wireless monitoring. \textit{IEEE Journal of Biomedical and Health Informatics}, \textit{19}(3), 832–838. \url{https://doi.org/10.1109/JBHI.2014.2338351}
+
+\bibitem[Ponce-Varillas(2017)]{ponce2017} Ponce-Varillas, T. I. (2017). Hacinamiento en los servicios de emergencia. \textit{Anales de la Facultad de Medicina}, \textit{78}(2), 218–223. \url{https://doi.org/10.15381/anales.v78i2.13221}
+
+\bibitem[Rodríguez(2025)]{rodriguez2025} Rodríguez Riveros, G. J. (2025). \textit{Notificador de anomalías en signos vitales usando HL7 FHIR, Pandas y Kafka} [Tesis de bachiller, Universidad Continental]. \url{https://hdl.handle.net/20.500.12394/20166}
+
+\bibitem[Royal College of Physicians(2017)]{rcp2017} Royal College of Physicians. (2017). \textit{National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS}. \url{https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf}
+
+\bibitem[Smith et~al.(2013)]{smith2013} Smith, G. B., Prytherch, D. R., Meredith, P., Schmidt, P. E., y Featherstone, P. I. (2013). The ability of the National Early Warning Score (NEWS) to discriminate patients at risk of early cardiac arrest, unanticipated intensive care unit admission, and death. \textit{Resuscitation}, \textit{84}(4), 465–470. \url{https://doi.org/10.1016/j.resuscitation.2012.12.016}
+
+\bibitem[Taype-Huamaní et~al.(2020)]{taype2020} Taype-Huamaní, W., Miranda-Soler, D., Castro-Coronado, L., y Amado-Tineo, J. (2020). Saturación y hacinamiento del servicio de emergencia de un hospital urbano. \textit{Revista de la Facultad de Medicina Humana}, \textit{20}(2), 216–221. \url{https://doi.org/10.25176/RFMH.v20i2.2709}
+
+\bibitem[The Joint Commission(2013)]{tjc2013} The Joint Commission. (2013). Medical device alarm safety in hospitals. \textit{Sentinel Event Alert}, (50). \url{https://psnet.ahrq.gov/issue/medical-device-alarm-safety-hospitals}
+
+\bibitem[Vásquez(2024)]{vasquez2024} Vásquez Uriarte, K. (2024). \textit{Fatiga por alarma y estrés percibido de los profesionales de enfermería de una unidad de cuidados intensivos de un hospital público de Lima, 2024} [Tesis de maestría, Universidad Nacional Mayor de San Marcos]. \url{https://hdl.handle.net/20.500.12672/25436}
+
+\bibitem[Zhang et~al.(2021)]{zhang2021} Zhang, K., Zhang, X., Ding, W., Xuan, N., Tian, B., Huang, T., Zhang, Z., Cui, W., Huang, H., y Zhang, G. (2021). National Early Warning Score does not accurately predict mortality for patients with infection outside the intensive care unit: A systematic review and meta-analysis. \textit{Frontiers in Medicine}, \textit{8}, 704358. \url{https://doi.org/10.3389/fmed.2021.704358}
+
+\end{thebibliography}
+
+\end{document}

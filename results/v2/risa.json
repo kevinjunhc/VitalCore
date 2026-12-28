@@ -1,0 +1,29 @@
+{
+ "paciente_horas": 39010.50000000012,
+ "reglas_v2": {
+  "critico": 4,
+  "spo2_corroborada": 20
+ },
+ "esquemas": {
+  "R1": {
+   "episodios": 101,
+   "pacientes": 79,
+   "por_paciente_dia": 0.06213711693005711
+  },
+  "R1c": {
+   "episodios": 2,
+   "pacientes": 2,
+   "por_paciente_dia": 0.0012304379590110319
+  },
+  "V1": {
+   "episodios": 17,
+   "pacientes": 15,
+   "por_paciente_dia": 0.01045872265159377
+  },
+  "V2": {
+   "episodios": 22,
+   "pacientes": 17,
+   "por_paciente_dia": 0.01353481754912135
+  }
+ }
+}

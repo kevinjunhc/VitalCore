@@ -1,0 +1,189 @@
+{
+ "code_hash": "e7eb4b94ace53cca",
+ "python": "3.15.2",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "test_seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130
+ ],
+ "n_boot": 10000,
+ "sim_config": {
+  "P": 20,
+  "T_hours": 12.0,
+  "dt_min": 1,
+  "base_lo": [
+   55.0,
+   96.0,
+   13.0
+  ],
+  "base_hi": [
+   85.0,
+   99.0,
+   19.0
+  ],
+  "phi": 0.8,
+  "noise_sd": [
+   2.5,
+   0.5,
+   0.8
+  ],
+  "noise_scale": 1.0,
+  "n_evident": 3,
+  "n_subtle": 2,
+  "ev_dur": [
+   60,
+   110
+  ],
+  "ramp_min": 10,
+  "evident_spo2": [
+   86.0,
+   90.0
+  ],
+  "evident_hr": [
+   133.0,
+   150.0
+  ],
+  "evident_rr": [
+   26.0,
+   31.0
+  ],
+  "subtle_hr": [
+   22.0,
+   32.0
+  ],
+  "subtle_rr": [
+   4.0,
+   7.0
+  ],
+  "subtle_spo2": [
+   2.5,
+   4.5
+  ],
+  "subtle_scale": 1.0,
+  "overlap_events": false,
+  "act_rate": 2.0,
+  "act_dur": [
+   10,
+   30
+  ],
+  "act_hr": [
+   15.0,
+   35.0
+  ],
+  "act_rr": [
+   3.0,
+   7.0
+  ],
+  "act_ramp": 3,
+  "act_recall": 0.9,
+  "loss_rate": 1.5,
+  "loss_dur": [
+   8,
+   25
+  ],
+  "artifact_rate": 3.0,
+  "artifact_dur": [
+   1,
+   3
+  ],
+  "p_invalid": 0.002,
+  "p_dup": 0.003,
+  "p_delay": 0.01,
+  "delay_range": [
+   6,
+   15
+  ],
+  "p_noisy": 0.004
+ },
+ "det_config": {
+  "valid_range": [
+   [
+    20.0,
+    250.0
+   ],
+   [
+    50.0,
+    100.0
+   ],
+   [
+    2.0,
+    60.0
+   ]
+  ],
+  "tau_ret": 5,
+  "jump_L": [
+   20.0,
+   5.0,
+   6.0
+  ],
+  "jump_lookback": 3,
+  "expected_interval": 1,
+  "absent_factor": 3,
+  "W": 30,
+  "W_min": 10,
+  "z_c": 3.5,
+  "delta": [
+   12.0,
+   2.5,
+   4.0
+  ],
+  "k": 4,
+  "w": 5,
+  "s_c": 2,
+  "M": [
+   40.0,
+   null,
+   8.0
+  ],
+  "weights": [
+   10.0,
+   20.0,
+   15.0,
+   25.0,
+   15.0
+  ],
+  "S_min": 50.0,
+  "active_window": 10
+ }
+}

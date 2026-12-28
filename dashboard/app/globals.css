@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+}
+
+.card {
+  @apply bg-white border border-slate-200 rounded-2xl shadow-xs;
+}
+.chip {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border;
+}

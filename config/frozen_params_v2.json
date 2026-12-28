@@ -1,0 +1,51 @@
+{
+ "det_config": {
+  "k": 4,
+  "w": 5,
+  "k_long": 9,
+  "w_long": 10,
+  "W": 120,
+  "lag": 30,
+  "W_min": 10,
+  "z_c": 3.5,
+  "delta": [
+   12.0,
+   2.5,
+   4.0
+  ],
+  "s_c": 2,
+  "M_hr": 40.0,
+  "M_rr": 8.0,
+  "order_weights": [
+   10.0,
+   20.0,
+   15.0
+  ],
+  "active_window": 10,
+  "abrupt_n": 3,
+  "abrupt_w": 15,
+  "use_spo2_rule": true,
+  "use_hr_rr_rule": true,
+  "use_activity": true
+ },
+ "eleccion": {
+  "k": 4,
+  "w": 5,
+  "k_long": 9,
+  "w_long": 10,
+  "W": 120,
+  "lag": 30,
+  "Sev": 0.9933333333333333,
+  "FA": 0.023611111111111114,
+  "retraso": 8.0,
+  "Sev_lento": 0.9866666666666667,
+  "FA_lento": 0.025555555555555557,
+  "FA_media": 0.024583333333333336
+ },
+ "elegibles": 48,
+ "combinaciones": 48,
+ "semillas": [
+  1001,
+  1030
+ ]
+}

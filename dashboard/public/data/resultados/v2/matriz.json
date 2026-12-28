@@ -1,0 +1,86 @@
+[
+ {
+  "OE": "OE1",
+  "Métrica": "Semillas reproducibles",
+  "Resultado": "60/60",
+  "Criterio": "R = 1",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE2",
+  "Métrica": "Defectos detectados",
+  "Resultado": "mínimo 0,991 (artefacto); falsos 0,017 %",
+  "Criterio": "Descriptivo",
+  "Dictamen": "Reportado; los defectos siguen reglas conocidas"
+ },
+ {
+  "OE": "OE3",
+  "Métrica": "Sensibilidad y retraso",
+  "Resultado": "0,993; mediana 8 min",
+  "Criterio": "Se juzga en OE5",
+  "Dictamen": "Reportado"
+ },
+ {
+  "OE": "OE4",
+  "Métrica": "Alertas con motivo",
+  "Resultado": "21090/21090",
+  "Criterio": "C_mot = 1",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE4",
+  "Métrica": "Auditoría independiente",
+  "Resultado": "reglas 180/180, puntaje 180/180",
+  "Criterio": "Coincidencia total",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE4",
+  "Métrica": "Orden con 3–5 eventos simultáneos (P = 20)",
+  "Resultado": "Pos ≤ n: 0,983; inversiones 0,052",
+  "Criterio": "Descriptivo",
+  "Dictamen": "Reportado"
+ },
+ {
+  "OE": "OE5",
+  "Métrica": "ΔFA frente a R1",
+  "Resultado": "0,807 (0,796; 0,819)",
+  "Criterio": "IC > 0",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE5",
+  "Métrica": "ΔR (min) frente a R1",
+  "Resultado": "0,17 (−0,54; 0,75)",
+  "Criterio": "IC sup. ≤ 5",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE5",
+  "Métrica": "ΔSev frente a R1",
+  "Resultado": "0,050 (0,023; 0,077)",
+  "Criterio": "IC inf. ≥ −0,10",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE5",
+  "Métrica": "ΔFA frente a R2",
+  "Resultado": "0,012 (0,009; 0,016)",
+  "Criterio": "IC > 0",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE5",
+  "Métrica": "ΔR (min) frente a R2",
+  "Resultado": "−19,33 (−22,74; −16,18)",
+  "Criterio": "IC sup. ≤ 5",
+  "Dictamen": "Cumple"
+ },
+ {
+  "OE": "OE5",
+  "Métrica": "ΔSev frente a R2",
+  "Resultado": "0,330 (0,273; 0,390)",
+  "Criterio": "IC inf. ≥ −0,10",
+  "Dictamen": "Cumple"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "prueba-101",
+  "title": "Escenario de prueba (semilla 101)",
+  "description": "20 pacientes, 12 h, 5 eventos no simultáneos (3 evidentes y 2 sutiles).",
+  "seed": 101,
+  "P": 20,
+  "T": 720
+ },
+ {
+  "id": "estres-205",
+  "title": "Escenario de estrés (semilla 205)",
+  "description": "20 pacientes, 12 h, 4 eventos simultáneos: pone a prueba el orden de la lista.",
+  "seed": 205,
+  "P": 20,
+  "T": 720
+ },
+ {
+  "id": "prueba-102",
+  "title": "Escenario de prueba (semilla 102)",
+  "description": "Segundo escenario del conjunto de prueba.",
+  "seed": 102,
+  "P": 20,
+  "T": 720
+ },
+ {
+  "id": "epoc-3301",
+  "title": "SpO2 habitual de 88–92 % (semilla 3301)",
+  "description": "20 pacientes con SpO2 habitual baja y escala 2 indicada en su perfil, 5 eventos evidentes.",
+  "seed": 3301,
+  "P": 20,
+  "T": 720
+ }
+]

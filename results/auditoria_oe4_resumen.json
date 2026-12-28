@@ -1,0 +1,45 @@
+{
+  "pool_true": 185,
+  "pool_false": 114,
+  "n_sample": 50,
+  "n_true": 25,
+  "n_false": 25,
+  "sample_seed": 2026,
+  "recompute_S_ok": 50,
+  "decision_ok": 50,
+  "motives_ok": 50,
+  "all_ok": true,
+  "issues": [],
+  "false_alert_profile": {
+    "motive_sets": {
+      "umbral|desviacion|persistencia|corroboracion": 22,
+      "umbral|desviacion|persistencia": 2,
+      "umbral|desviacion|persistencia|corroboracion|calidad": 1
+    },
+    "primary": {
+      "FR": 23,
+      "FC": 2
+    }
+  },
+  "true_alert_profile": {
+    "motive_sets": {
+      "umbral|desviacion|persistencia": 9,
+      "umbral|persistencia": 5,
+      "umbral|desviacion|persistencia|corroboracion": 5,
+      "umbral|persistencia|corroboracion": 3,
+      "desviacion|persistencia|corroboracion": 1,
+      "umbral|persistencia|corroboracion|calidad": 1,
+      "umbral|desviacion|persistencia|corroboracion|calidad": 1
+    },
+    "primary": {
+      "FR": 13,
+      "SpO2": 7,
+      "FC": 5
+    }
+  },
+  "false_alert_causes_all": {
+    "actividad no reconocida por el indicador": 62,
+    "actividad reconocida en curso": 50,
+    "minutos tras apagarse el indicador (recuperación)": 2
+  }
+}

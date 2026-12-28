@@ -1,0 +1,181 @@
+seed,tipo,pid,t,reglas_ok,puntaje_ok
+3001,verdadero,1,496,True,True
+3001,falso,11,623,True,True
+3001,sin alerta,13,445,True,True
+3002,verdadero,14,449,True,True
+3002,falso,1,390,True,True
+3002,sin alerta,0,638,True,True
+3003,verdadero,11,149,True,True
+3003,falso,17,596,True,True
+3003,sin alerta,16,315,True,True
+3004,verdadero,4,582,True,True
+3004,falso,12,627,True,True
+3004,sin alerta,9,329,True,True
+3005,verdadero,13,308,True,True
+3005,falso,18,361,True,True
+3005,sin alerta,2,286,True,True
+3006,verdadero,3,567,True,True
+3006,falso,1,585,True,True
+3006,sin alerta,16,232,True,True
+3007,verdadero,0,437,True,True
+3007,falso,8,278,True,True
+3007,sin alerta,6,677,True,True
+3008,verdadero,10,240,True,True
+3008,falso,12,72,True,True
+3008,sin alerta,17,571,True,True
+3009,verdadero,14,230,True,True
+3009,falso,15,59,True,True
+3009,sin alerta,1,44,True,True
+3010,verdadero,1,612,True,True
+3010,falso,16,637,True,True
+3010,sin alerta,18,520,True,True
+3011,verdadero,8,345,True,True
+3011,falso,2,122,True,True
+3011,sin alerta,1,546,True,True
+3012,verdadero,5,372,True,True
+3012,falso,18,593,True,True
+3012,sin alerta,12,469,True,True
+3013,verdadero,2,434,True,True
+3013,falso,0,64,True,True
+3013,sin alerta,18,561,True,True
+3014,verdadero,5,329,True,True
+3014,falso,9,193,True,True
+3014,sin alerta,2,164,True,True
+3015,verdadero,5,239,True,True
+3015,falso,7,618,True,True
+3015,sin alerta,13,502,True,True
+3016,verdadero,1,178,True,True
+3016,falso,1,309,True,True
+3016,sin alerta,9,184,True,True
+3017,verdadero,2,377,True,True
+3017,falso,14,258,True,True
+3017,sin alerta,14,373,True,True
+3018,verdadero,12,150,True,True
+3018,falso,15,213,True,True
+3018,sin alerta,3,600,True,True
+3019,verdadero,14,508,True,True
+3019,falso,13,60,True,True
+3019,sin alerta,0,445,True,True
+3020,verdadero,14,117,True,True
+3020,falso,3,111,True,True
+3020,sin alerta,11,37,True,True
+3021,verdadero,3,255,True,True
+3021,falso,18,273,True,True
+3021,sin alerta,13,559,True,True
+3022,verdadero,16,90,True,True
+3022,falso,0,410,True,True
+3022,sin alerta,1,342,True,True
+3023,verdadero,6,432,True,True
+3023,falso,7,482,True,True
+3023,sin alerta,1,421,True,True
+3024,verdadero,16,531,True,True
+3024,falso,1,38,True,True
+3024,sin alerta,8,338,True,True
+3025,verdadero,4,375,True,True
+3025,falso,12,493,True,True
+3025,sin alerta,7,585,True,True
+3026,verdadero,14,227,True,True
+3026,falso,4,630,True,True
+3026,sin alerta,5,528,True,True
+3027,verdadero,0,468,True,True
+3027,falso,15,105,True,True
+3027,sin alerta,7,603,True,True
+3028,verdadero,3,495,True,True
+3028,falso,6,254,True,True
+3028,sin alerta,7,267,True,True
+3029,verdadero,3,156,True,True
+3029,falso,2,125,True,True
+3029,sin alerta,14,108,True,True
+3030,verdadero,6,96,True,True
+3030,falso,6,410,True,True
+3030,sin alerta,19,188,True,True
+3031,verdadero,7,400,True,True
+3031,falso,0,221,True,True
+3031,sin alerta,3,389,True,True
+3032,verdadero,8,448,True,True
+3032,falso,11,174,True,True
+3032,sin alerta,14,113,True,True
+3033,verdadero,16,223,True,True
+3033,falso,15,53,True,True
+3033,sin alerta,1,685,True,True
+3034,verdadero,9,601,True,True
+3034,falso,17,257,True,True
+3034,sin alerta,13,160,True,True
+3035,verdadero,12,369,True,True
+3035,falso,2,445,True,True
+3035,sin alerta,9,30,True,True
+3036,verdadero,14,227,True,True
+3036,falso,3,526,True,True
+3036,sin alerta,15,31,True,True
+3037,verdadero,2,263,True,True
+3037,falso,15,560,True,True
+3037,sin alerta,10,80,True,True
+3038,verdadero,2,358,True,True
+3038,falso,16,675,True,True
+3038,sin alerta,5,353,True,True
+3039,verdadero,14,446,True,True
+3039,falso,16,241,True,True
+3039,sin alerta,4,477,True,True
+3040,verdadero,17,368,True,True
+3040,falso,16,281,True,True
+3040,sin alerta,13,49,True,True
+3041,verdadero,3,148,True,True
+3041,falso,3,440,True,True
+3041,sin alerta,8,499,True,True
+3042,verdadero,11,244,True,True
+3042,falso,9,307,True,True
+3042,sin alerta,8,128,True,True
+3043,verdadero,17,84,True,True
+3043,falso,19,679,True,True
+3043,sin alerta,14,323,True,True
+3044,verdadero,7,603,True,True
+3044,falso,14,56,True,True
+3044,sin alerta,7,577,True,True
+3045,verdadero,5,483,True,True
+3045,falso,1,541,True,True
+3045,sin alerta,3,694,True,True
+3046,verdadero,14,556,True,True
+3046,falso,1,663,True,True
+3046,sin alerta,8,287,True,True
+3047,verdadero,0,189,True,True
+3047,falso,18,423,True,True
+3047,sin alerta,14,498,True,True
+3048,verdadero,5,83,True,True
+3048,falso,10,587,True,True
+3048,sin alerta,2,48,True,True
+3049,verdadero,1,409,True,True
+3049,falso,4,427,True,True
+3049,sin alerta,16,236,True,True
+3050,verdadero,2,459,True,True
+3050,falso,16,13,True,True
+3050,sin alerta,16,401,True,True
+3051,verdadero,14,202,True,True
+3051,falso,6,584,True,True
+3051,sin alerta,18,704,True,True
+3052,verdadero,5,166,True,True
+3052,falso,3,284,True,True
+3052,sin alerta,0,39,True,True
+3053,verdadero,12,640,True,True
+3053,falso,14,107,True,True
+3053,sin alerta,0,680,True,True
+3054,verdadero,8,521,True,True
+3054,falso,6,153,True,True
+3054,sin alerta,17,119,True,True
+3055,verdadero,4,322,True,True
+3055,falso,3,126,True,True
+3055,sin alerta,2,287,True,True
+3056,verdadero,3,249,True,True
+3056,falso,7,475,True,True
+3056,sin alerta,16,393,True,True
+3057,verdadero,6,593,True,True
+3057,falso,6,303,True,True
+3057,sin alerta,8,122,True,True
+3058,verdadero,12,236,True,True
+3058,falso,10,438,True,True
+3058,sin alerta,10,591,True,True
+3059,verdadero,12,292,True,True
+3059,falso,18,436,True,True
+3059,sin alerta,0,147,True,True
+3060,verdadero,4,429,True,True
+3060,falso,8,428,True,True
+3060,sin alerta,11,308,True,True

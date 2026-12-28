@@ -1,0 +1,14 @@
+{
+ "R1": {
+  "i_dFA_excluye_0": true,
+  "ii_dR_sup_le_w": true,
+  "iii_dSev_inf_ge_-0.10": false,
+  "todos": false
+ },
+ "R2": {
+  "i_dFA_excluye_0": true,
+  "ii_dR_sup_le_w": true,
+  "iii_dSev_inf_ge_-0.10": true,
+  "todos": true
+ }
+}

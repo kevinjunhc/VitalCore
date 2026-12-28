@@ -1,0 +1,25 @@
+# Datos de terceros (ver README, sección Datos)
+/data/
+
+# Documentos con datos personales del equipo (el repositorio es público)
+/entregables/inscripci*/
+/entregables/2do_entregable/*.*
+/entregables/2do_entregable/version_anterior/
+/entregables/VitalCore_Descripcion_Proyecto.md
+/entregables/exposicion/privado/
+
+# Dependencias y compilación
+node_modules/
+.next/
+/dashboard/out/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.pytest_cache/
+*.aux
+*.log
+*.out
+
+# Entorno
+.env*
+.claude/
