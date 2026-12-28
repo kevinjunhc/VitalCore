@@ -13,9 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
@@ -124,38 +122,24 @@ def tabla(s, x, y, anchos, filas, size=14, alto=0.42, resaltar=(), centro=()):
     return t
 
 
-def barras(s, x, y, w, h, tit, cats, vals, fmt, rojos=(), maxi=None, size=14, horizontal=True):
-    cd = CategoryChartData(); cd.categories = cats; cd.add_series(tit, vals)
-    ch = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED if horizontal else XL_CHART_TYPE.COLUMN_CLUSTERED,
-                            I(x), I(y), I(w), I(h), cd).chart
-    ch.has_legend, ch.has_title = False, True
-    ch.chart_title.include_in_layout = False
-    r = ch.chart_title.text_frame.paragraphs[0].add_run()
-    r.text = tit; r.font.size, r.font.bold, r.font.color.rgb = Pt(16), True, TINTA
-    ch.font.size, ch.font.name, ch.font.color.rgb = Pt(size), "Calibri", TINTA
-    ca, va = ch.category_axis, ch.value_axis
-    ca.reverse_order = horizontal
-    ca.format.line.color.rgb = GRIS
-    ca.has_major_gridlines = va.has_major_gridlines = False
-    va.visible, va.minimum_scale = False, 0
-    if maxi:
-        va.maximum_scale = maxi
-    pl = ch.plots[0]
-    pl.gap_width, pl.has_data_labels = 55, True
-    dl = pl.data_labels
-    dl.number_format, dl.number_format_is_linked, dl.position = fmt, False, XL_LABEL_POSITION.OUTSIDE_END
-    dl.font.size, dl.font.bold = Pt(size + 2), True
-    for i in range(len(vals)):
-        punto = pl.series[0].points[i]
-        punto.format.fill.solid()
-        punto.format.fill.fore_color.rgb = ROJO if i in rojos else GRIS
-        # etiqueta fija: PowerPoint usaría el separador decimal de cada computadora
-        et = punto.data_label
-        run = et.text_frame.paragraphs[0].add_run()
-        run.text = n(vals[i], fmt.split('"')[0].count("0") - 1) + (" %" if "%" in fmt else "")
-        run.font.size, run.font.bold, run.font.color.rgb = Pt(size + 2), True, TINTA
-        et.position = XL_LABEL_POSITION.OUTSIDE_END
-    return ch
+def barras(s, x, y, w, h, tit, cats, vals, fmt, rojos=(), size=14, col=1.6):
+    """Barras con formas simples: Presentaciones de Google dibuja mal los gráficos nativos."""
+    dec, uni = fmt.split('"')[0].count("0") - 1, " %" if "%" in fmt else ""
+    texto(s, x, y, w, 0.4, f"**{tit}**", 16, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, sep=0)
+    y0, paso, x0 = y + 0.5, (h - 0.6) / len(vals), x + col
+    largo = w - col - (1.05 if uni else 0.85)
+    for i, (c, v) in enumerate(zip(cats, vals)):
+        cy, g = y0 + paso * i, paso * 0.62
+        texto(s, x, cy, col - 0.05, paso, c, size, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE, sep=0)
+        b = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, I(x0), I(cy + (paso - g) / 2), I(max(largo * v / max(vals), 0.03)), I(g))
+        b.fill.solid()
+        b.fill.fore_color.rgb = ROJO if i in rojos else GRIS
+        b.line.fill.background()
+        b.shadow.inherit = False
+        b.name = f"Barra: {c}"
+        texto(s, x0 + largo * v / max(vals) + 0.03, cy, 1.0, paso, f"**{n(v, dec)}{uni}**", size + 2, anchor=MSO_ANCHOR.MIDDLE, sep=0)
+    eje = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, I(x0), I(y0), I(x0), I(y0 + paso * len(vals)))
+    eje.line.color.rgb, eje.line.width = GRIS, Pt(1)
 
 
 def pie(s, t):
@@ -225,8 +209,8 @@ texto(s, 1.12, 6.45, 11.8, 0.4, "Exponen: **Kevin Huaripata** y **Piero Nuñez**
 s = nueva("Introducción: muchas alarmas y poco personal", T[3])
 barras(s, 1.1, 1.75, 7.6, 4.9, "Porcentajes publicados (cada barra, una población distinta)",
        ["Pacientes con 12 h o más en observación, EsSalud", "Hospitales con enfermería insuficiente, Perú",
-        "Emergencias sin equipamiento suficiente, Perú", "Alarmas de arritmia falsas, UCI de EE. UU."],
-       [60.0, 60.7, 52.3, 88.8], '0.0" %"', rojos=(3,), maxi=105)
+        "Emergencias sin equipamiento suficiente, Perú", "Alarmas de arritmia falsas, UCI de EE.\u00a0UU."],
+       [60.0, 60.7, 52.3, 88.8], '0.0" %"', rojos=(3,), col=3.3)
 caja(s, 9.0, 2.0, 3.8, 1.95, ["**Fatiga de alarmas**", "Cuando casi todo suena, el personal puede dejar de responder"], 18, ROJO, BLANCO)
 caja(s, 9.0, 4.25, 3.8, 1.95, ["**La pregunta**", "¿A qué paciente reviso primero, y por qué?"], 18)
 pie(s, "Fuentes: Gestión (2026a); Ponce-Varillas (2017); Drew et al. (2014).")
@@ -318,8 +302,8 @@ pie(s, "Pacientes simulados, escenario con eventos simultáneos (semilla 205).")
 # 11. Balance
 s = nueva("Resultados: menos ruido, sin perder detección", T[6])
 cats = ["R1", "R2", "VitalCore v1", "VitalCore v2"]
-barras(s, 1.05, 1.8, 5.8, 3.6, "Eventos detectados (%)", cats, [round(100 * E[k]["Sev"][0], 1) for k in ("R1", "R2", "V1", "V2")], '0.0', rojos=(3,), maxi=118)
-barras(s, 7.0, 1.8, 5.8, 3.6, "Falsas alertas por paciente-día", cats, [round(24 * E[k]["FA_mean"], 2) for k in ("R1", "R2", "V1", "V2")], '0.00', rojos=(3,), maxi=24)
+barras(s, 1.05, 1.8, 5.8, 3.6, "Eventos detectados (%)", cats, [round(100 * E[k]["Sev"][0], 1) for k in ("R1", "R2", "V1", "V2")], '0.0', rojos=(3,))
+barras(s, 7.0, 1.8, 5.8, 3.6, "Falsas alertas por paciente-día", cats, [round(24 * E[k]["FA_mean"], 2) for k in ("R1", "R2", "V1", "V2")], '0.00', rojos=(3,))
 caja(s, 1.12, 5.6, 5.65, 1.1, f"Detecta **{E['V2']['detected']} de 300** eventos; R1, {E['R1']['detected']}", 18)
 caja(s, 7.1, 5.6, 5.65, 1.1, f"Retraso típico: **{n(E['V2']['delay'][0], 0)} min**; R1, {n(E['R1']['delay'][0], 0)} min", 18)
 pie(s, "60 escenarios simulados, semillas 3001–3060. La v2 da algo más de falsas alertas que la v1 (0,57 frente a 0,42 por día).")
@@ -351,7 +335,7 @@ pie(s, "Entre paréntesis, intervalo de confianza de 95 %. Resultados en simulac
 R = U["esquemas"]
 s = nueva("Resultados: con señales reales aún alerta mucho")
 barras(s, 1.05, 1.8, 6.3, 3.5, "Alertas por paciente-día, 38 registros de UCI", ["R1", "VitalCore v2", "VitalCore v2 en simulación*"],
-       [round(R["R1"]["por_paciente_dia"], 1), round(R["V2"]["por_paciente_dia"], 1), round(24 * E["V2"]["FA_mean"], 1)], '0.0', rojos=(1, 2), maxi=54)
+       [round(R["R1"]["por_paciente_dia"], 1), round(R["V2"]["por_paciente_dia"], 1), round(24 * E["V2"]["FA_mean"], 1)], '0.0', rojos=(1, 2), col=2.4)
 caja(s, 1.12, 5.45, 6.2, 1.25, [f"**{n(100 * (1 - R['V2']['por_paciente_dia'] / R['R1']['por_paciente_dia']), 0)} % menos que R1**, pero muy lejos de la simulación"], 18, ROJO, BLANCO)
 texto(s, 7.7, 1.85, 5.1, 4.9, ["**Qué significa**", "El resultado simulado no se traslada a pacientes reales", "Son pacientes graves y sin etiquetas: no se sabe qué alertas eran correctas",
                               "**Dónde más falla (simulación)**", "Artefactos de 5 a 12 min: 0,156 falsas alertas por hora, contra 0,024", "Ruido duplicado: no cumple el margen de detección"], 18, sep=10)
